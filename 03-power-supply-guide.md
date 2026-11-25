@@ -67,6 +67,8 @@ Server PSUs offer excellent value but require a breakout board (~$10-20) and wir
 | KCORES CSPS-to-ATX | DIY | GitHub KCORES/KCORES-CSPS-to-ATX-Converter |
 | Amazon JMT Board | ~$15 | Amazon B0CTCLV6Y1 |
 
+**Nov 2026 budget note:** the FSP500-30AS that used to go for ~$15 now trades at **$70–90**, so builders are falling back to used **HP 460 W server PSUs** (often <$15 shipped) + slot-matched breakout boards — "you can get some really good options for cheap this route" (u/Throwawayjae, 17/11/2026, reddit). Wiring seen in the wild: **18 AWG for both PCIe and Micro-Fit**, soldered directly to the PSU (Micro-Fit 12 V top, PCIe 12 V bottom — 3 of 4 on the bottom row; u/Ohgodwhatdididonow, 16/11/2026, reddit); one builder crimps his own harness "so I get the exact length I need while keeping costs down" (u/Ohgodwhatdididonow, 16/11/2026, reddit). Alternatives named in the same thread: **MONTECH Century II 550W** ATX 3.1 (quiet, microfits soldered to cut cables, Mouser 44769-0802 mating housing — u/cumminsrover, 17/11/2026, reddit), **Mean Well LRS-350-12** (~$20, "good budget option if you don't mind the limitations" — u/bitcraft, 16/11/2026, reddit), **FSP Dagger 500 W SFX** (~$59 fully modular, u/LeopardHalit, 16/11/2026, reddit). 8c/40CU at stock clocks is stable on an LOP-300-12; 3.8 GHz CPU black-screens under load on it — likely the PSU wall (u/Leeeeeeeem, 20/11/2026, reddit; disputed as silicon lottery by u/Step1Mark).
+
 ---
 
 ## Mean Well / Open Frame PSUs
@@ -324,4 +326,4 @@ By punsh1734. Monitor per-rail VRM/PMIC voltage, current, power and temperature 
 
 *Sources: elektricM/amd-bc250-docs hardware/power.md (primary), FSP spec sheets (80+ Platinum verified), Mean Well official specs (LOP-400/500/600 datasheets), Discord community (nexgen3d, gennro, essdee4336, big_trov, dznuts, hecto_77113, capt.cat_13, astrocast, cyrixblack, fforduck, .strykur, wisserbasser, .dexik, _nk10, leafjerky, greatapo, pilimmm, victorhu, huzhekun, az4521, djanice1980, awalol, Thunkar, punsh1734, perubb, seb.gauge, hojnikb, pan_rijovich). Discord sources verified from export files Jan-Sep 2026.*
 
-**Last verified: 2026-11-10**
+**Last verified: 2026-11-25**

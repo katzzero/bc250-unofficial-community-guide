@@ -546,10 +546,12 @@ interval_ms = 100  # Increase from 50
 - [PS5GPU-BC250](https://github.com/ZEROAESQUERDA/PS5GPU-BC250) — GUI GPU controller
 - [cyan-skillfish-governor-smu](https://github.com/bc250-collective/cyan-skillfish-governor) — SMU governor (moved to bc250-collective org, v0.4.0 adds CPU-based memory clock control)
 - [filippor/cyan-skillfish-governor](https://github.com/filippor/cyan-skillfish-governor) — Original repo (smu branch still maintained)
+- **FrameCap overlay update (seb.gauge, 10/11/2026):** [sgauge-ops/bc250-framecap](https://github.com/sgauge-ops/bc250-framecap) adds 'modern' + 'ascii' designs (F8 long-press switches, short-press toggles full-dashboard/FPS-only), F5 cycles OFF/MANUAL/AUTO(JIT)/AUTO(VRM)/AUTO(FAN), F6/F7 adjust FAN/VRM targets ± hysteresis; auto-mode less sensitive to small target swings; **binary install** (`curl …/releases/latest/download/framecap-linux-x86_64.tar.gz`), Vulkan layer `VK_LAYER_BC250_framecap %command%`. VRAM usage + temp monitoring coming next.
+- **Control Center notes (Nov 2026):** 12 V telemetry is trustworthy — a "lazy PSU" sag was real and a cable swap fixed it (11.91 V in Furmark — kurozip_/_movacx/hojnikb, 10/11/2026); Bazzite install works by compiling in a Fedora 45 container (loris_kujo, 09/11/2026); praise for the rdseed-error removal ("the little things… icing on the cake" — vvaaron, 11/11/2026). Conflict reminder: keep one writer of `config.toml` (Control Center vs hand edits — brian_aniki, 27/09/2026).
 
 (source: governor.md:711-716)
 
 ---
 
 **Source of truth:** elektricM docs/system/governor.md, docs/system/power.md, docs/bios/overclocking.md
-**Last verified: 2026-11-10**
+**Last verified: 2026-11-25**

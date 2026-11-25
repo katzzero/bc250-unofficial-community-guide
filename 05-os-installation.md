@@ -4,13 +4,13 @@
 > **BIOS must be flashed first** - see [02-BIOS](02-bios-and-firmware.md).
 > 40 CU unlock no longer requires a kernel patch — use `bc250-cu-live-manager` on stock kernel. **Mesa 26** is current with significant RT and performance improvements.
 
-## Kernel Support Matrix (canonical — as of 2026-10-29)
+## Kernel Support Matrix (canonical — as of 2026-11-25)
 
 This table is the **single source of truth** for kernel recommendations. Other files link here instead of restating it.
 
 | Kernel line | Status | Notes |
 |-------------|--------|-------|
-| **CachyOS standard (7.3.x)** | ✅ Current default | `linux-cachyos-bc250`, `linux-cachyos-bore-bc250` and `linux-cachyos-rc-bc250` are built against **Linux 7.3 stable** since 22/10/2026, with **Mesa 26.2.5** in the bc250 repo (_mastag, 22/10/2026) [confirmed: @_mastag, 22/10/2026]. CachyOS also plans an **EAC-signed kernel** so Fortnite-class anticheat titles can run (_mastag, 29/10/2026). |
+| **CachyOS standard (7.3.x)** | ✅ Current default | `linux-cachyos-bc250`, `linux-cachyos-bore-bc250` and `linux-cachyos-rc-bc250` are built against **Linux 7.3 stable** since 22/10/2026 (**stable 7.3.4, RC 7.4-rc2, BORE** refreshed 12/11/2026), with **Mesa 26.2.6 stable** and **26.3.0 with rebased DirectMesh patches** building in the bc250 repo (_mastag, 22/10–12/11/2026) [confirmed: @_mastag, 12/11/2026]. CachyOS also plans an **EAC-signed kernel** so Fortnite-class anticheat titles can run (_mastag, 29/10/2026). |
 | **CachyOS 7.2.x** | ✅ Previous default | e.g. 7.2.8-1.219 / 7.2.9 (with Mesa **26.2.4**). On 8-core boards the CachyOS kernel needs the `0001` telemetry patch from the MastaG repo — without it the stock kernel assumes a 6-core SMU layout and reports broken telemetry / no GPU activity (_mastag, 15–16/09/2026) [confirmed: @_mastag, 16/09/2026]. Same applies to *any* OS: enabling 8 cores without an SMU firmware patch makes telemetry "read as garbage" (_mastag, 25/09/2026). `bc250_hdmi21` is enabled by default (no kernel parameter needed) (_mastag, 20/09/2026). The DP audio clock fix (wrong DCN refclk) landed in the 7.2 line (patch by Trov, merged per _mastag, 25/09/2026). Known regression: audio over cheap UGREEN DP→HDMI adapters broke on `linux-cachyos-bc250` 7.2 for at least one user (keiser1080, 25/09/2026) — works on standard CachyOS 7.2 and 7.3-rc4. |
 | **7.1.x (CachyOS)** | ✅ Previous default | e.g. 7.1.8-1. DP audio spread-spectrum disable landed in the 7.1 stable line (big_trov, 20/08/2026). |
 | **7.3-rc (CachyOS)** | ✅ Superseded by 7.3 stable | 7.3-rc4 fixed the UGREEN DP→HDMI audio regression seen on the bc250-patched 7.2 (keiser1080, 25/09/2026) and carries the upstream DP-audio desync root-fix (see [08](08-display-and-audio.md)). The 7.3 stable line replaced it on 22/10/2026. |
@@ -69,6 +69,7 @@ BC-250-specific gotchas (not in the generic guide):
 - **Fixed VRAM allocation, 8/8 or 12/4 via the Nagi Control App** — a 512 MB carve-out is too small because Windows has no dynamic VRAM (it caps GPU memory at 50% of system RAM) (devlog, 12/10/2026).
 - **Install can drop to Device-Manager Code 43** on some boards; workaround `bcdedit /set {globalsettings} highestmode on` (admin prompt) → reboot → Repair in setup (reported on tester builds; the repo posts frequent test-signed releases — check the release page / README for the current one).
 - **What works already** (per repo "Status" table): DWM desktop, DP + HDMI via passive adapter, D3D12 FL 12_1 with DXR 1.1 (The Witcher 3 RT), D3D11, D3D9 via D3D9On12, Vulkan with ray tracing (Quake II RTX path-traces), OpenGL 4.6 through Zink for 64-bit programs, auto GPU clocks up to 2000 MHz with fan control + full 40-CU unlock, Vulkan compute (llama.cpp) + an early in-house **HIP runtime**, and **H.264 encoding through Media Foundation**. The repo does not state whether that encode uses the actual VCN block; on the Linux side the VCN is still gated and works on only ~40% of chips ([02 → VCN](02-bios-and-firmware.md#vcn-hardware-video-decode)) — treat "Windows hardware encode" as unconfirmed for the VCN path (open question).
+- **Nov 2026 devlog (tester.38, 12/11/2026):** Nagi **0.7.216.112-tester.38** brings fewer 0x116 stops, **WDDM 2.9**, the sign-in screen on the GPU, DisplayPort re-plug fixed, plus ~40 fixes — update from the Nagi Control App (Driver page) or the setup exe; report problems as GitHub issues with a support report (dogi013495, 12/11/2026) [confirmed: @dogi013495, 12/11/2026]. Portuguese and Spanish UI added (12/11/2026). Useful reference for tooling work: `tools/spiflash` in the repo (dogi013495, 24/11/2026). ISO choice is user's own risk: one user asked about a Nano11 23H2 rebuild and jwagnervaz countered "I dont trust everyone. Why not s LTSC version?" / "Masgrave have all ltsc" (24/11/2026) — no verified recommendation; treat the repo README as authoritative.
 - **What doesn't yet**: resume from hibernation and some GPU hangs (paging engine) still stop Windows; DP 120/144/165 Hz link/timing fixes and 3DMark Time Spy landed in the ~v35/36 Nov-2026 devlog (verify on the current tester), so the earlier "modes above 300 MHz / 144 Hz at 1440p" limitation is now resolved; full D3D and Vulkan CTS not passed; 32-bit programs fall back to software OpenGL; other AMD GPUs (non–BC-250) not supported.
 - **License:** PolyForm Noncommercial 1.0.0 — free to use, modify and share non-commercially; **no commercial use, including bundling into hardware or OS images for sale**. Relevant if you are evaluating a preflashed "Windows BC-250" listing.
 - **Pinned sibling repos** used by the driver (each forked at a specific commit, tracked in `tools/release/release-sources.json`): `D-Ogi/mesa-amdgpu-wddm`, `D-Ogi/dxvk`, `D-Ogi/vkd3d-proton`, `D-Ogi/dxil-spirv`, `D-Ogi/dxbc-spirv`.
@@ -146,6 +147,7 @@ Developer-focused toolkit with more granular control. ([keroppl_wizard, GitHub](
 - GPU load target and ramp-up controls
 - More modular — individual scripts per feature
 - **Version trail:** 0.28.3 (GE-Proton link fix) → 0.28.4 "adds update support. checks automatically and handles the whole installation" (one user hit a missing nct6887 install script on it) → 0.28.6 "Added the encoding/decoding, and fixed those output bugs caused by the update" → 0.28.7 ("had a bad dependency built in. Should be fixed in 0.28.7") (keroppl_wizard, 25/09–30/09/2026, Yet Another SteamOS Toolkit:46-298) [confirmed: @keroppl_wizard, 30/09/2026]. 0.28.x integrates the `luckiskind/bc250-radv-r2` mesh/task alt path (25/09/2026).
+- **Version trail (Nov 2026):** **v0.40.0** (dependency bumps, patches rebased to Mesa 26.3.0) → **v0.40.1** (repair-sequence false positives fixed, tracked/repaired status tags) (keroppl_wizard, 17–19/11/2026). Note: a SteamOS **3.9.5** update broke wifi/BT (UGREEN AX900) for a user on toolkit v0.27 — a two-months-stale toolkit plus the OS update was the likely combo (update the toolkit first); install Decky Loader from its website *before* the toolkit's Decky plugin (johnpantau, _digitalize_, keroppl_wizard, 15–25/11/2026) [confirmed: @keroppl_wizard, 19/11/2026].
 
 **Known issue:** "keyboardspecialist's ui and usability is a bit of a mess though, I'm new to Linux and I struggled with it for a while" ([help-thread user, Jul 2026]).
 
@@ -285,6 +287,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/vietsman/bazzite-deck-pat
 - Install EmuDeck for emulation: use the Bazzite portal
 - Update with `ujust update` (or `rpm-ostree upgrade` + `flatpak update`)
 - **`ujust update` failing in loops on Bazzite 44 (Oct 2026):** one user's update repeatedly re-downloaded ~10 GB and errored with the skillfish governor layering as the failing external command; running the update from Desktop Mode (not Game Mode) and reinstalling the governor after is the community workaround so far (.strykur/zerosumpr, 02/10/2026, help-thread/Bazzite 44 ujust) — not a confirmed fix (open question).
+- **Bazzite 45 (Nov 2026):** the 45 upgrade breaks systems with DKMS modules installed (no solution yet — jaegermeister2011632 + nekirc, 10/11/2026, help-thread/DKMS-45); it also fixes the No Man's Sky graphics bug unless the async-compute patch drags in the older MESA — bypass per game (cubehacker8107, 11/11/2026). 8c/40CU regressions cluster on 45: previously-stable boards black-screen until clocks drop (reinstall fixed one user end-to-end — Biggamybibba/coffeethulhu42/apeto86, 16–17/11/2026, reddit; see [10](10-troubleshooting.md)).
 - Rollback broken updates with `rpm-ostree rollback`
 - **VRR:** Testing branch includes VRR support natively. Stable branch does not.
 - **Audio:** DP audio fix in kernel 6.19.10+. Bazzite stable (6.17.7) does NOT include it. Testing branch does.
@@ -370,7 +373,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu.service
 
 **Note (Jul 2026):** CachyOS ships with kernel 6.19+ and Mesa 26 — everything needed for 40 CU, VRR, and DP audio works out of the box. No kernel patching or rebase needed.
 
-**Current:** the bc250 repo tracks **Linux 7.3 stable** (7.3.0) with Mesa 26.2.5 since 22/10/2026; `pacman -Syu` picks it up (_mastag, 22/10/2026) [confirmed: @_mastag, 22/10/2026].
+**Current:** the bc250 repo tracks **Linux 7.3 stable** (7.3.4) with Mesa 26.2.6 stable / 26.3.0 building since 12/11/2026; `pacman -Syu` picks it up (_mastag, 12/11/2026) [confirmed: @_mastag, 12/11/2026].
 
 ### Standard Method (Recommended)
 
@@ -625,4 +628,4 @@ uname -r
 | **Fedora Media Writer** | All | Fedora's recommended tool |
 | **Rufus** | Windows | Use UEFI / FAT32 mode |
 | **dd** | Linux CLI | `sudo dd if=image.iso of=/dev/sdX status=progress && sync` |
-**Last verified: 2026-11-10**
+**Last verified: 2026-11-25**

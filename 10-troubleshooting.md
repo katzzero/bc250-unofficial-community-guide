@@ -127,7 +127,7 @@ Pass: `failed` = 0 on every core and spread within ~1% of the median. **Fail:** 
 
 | Cause | Fix |
 |-------|------|
-| Wrong kernel version | Check the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-10-29): avoid 6.15.0–6.15.6 and 6.17.8–6.17.10; CachyOS 7.3.x is current (`0001` telemetry patch needed on 8-core), 6.19.x recommended stable, 6.18 LTS fallback |
+| Wrong kernel version | Check the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): avoid 6.15.0–6.15.6 and 6.17.8–6.17.10; CachyOS 7.3.x is current (`0001` telemetry patch needed on 8-core), 6.19.x recommended stable, 6.18 LTS fallback |
 | Bad GPU frequency | Boot with `nomodeset`, install governor, remove nomodeset (source: boot.md) |
 | IOMMU enabled | Disable IOMMU in BIOS (source: boot.md, display.md, stability.md) |
 | Green screen (CPU instability) | Try better PSU, different SSD, proper DP cable -- (community report — cause not confirmed; green screen only documented in the ACPI context in stability.md) |
@@ -592,13 +592,11 @@ Does not break VRAM or temperature readings. No MangoHud config changes needed.
 
 **Symptoms:** After system resume from sleep, monitor fails to wake or audio shifts from DP to USB DAC.
 
-**Status (May 2026):** Sleep does not work on BC-250 (pops1cl). Hibernate was working on Bazzite in December 2025 but is broken on CachyOS as of May 2026 — kernel bug suspected (essdee4336, pops1cl). Even swap file/partition approaches fail; system doesn't shut down properly for hibernate.
+**Status (Nov 2026 — changed):** sleep now works via the community **[superkeka/bc250-sleep](https://github.com/superkeka/bc250-sleep)** repo (from the same dev as the BC-250 KytyPS5 fork): **S3 at ~10 W, S4/hibernate at ~5 W**, with demo videos (u/ashley_koxx + u/Several-System1535, 23/11/2026, reddit; chickey/_nk10, 23–25/11/2026). Per-OS results so far: **SteamOS works** (sleep + hibernate resume back into the running game; hibernate exits the game — expected); **CachyOS wakes the hardware but not the OS** (fans spin, logo screen stuck); **Bazzite corrupts power-off into infinite reboot loops** for one user (u/ashley_koxx, 24/11; u/MrMoonsaultX, 24/11/2026, reddit). Older history: sleep did not work (pops1cl, May 2026); hibernate worked on Bazzite Dec 2025, broken on CachyOS May 2026 (essdee4336, pops1cl); "no S3/S4, that will just crash the machine" (holde, 26/09/2026) — superseded by the repo above.
+**Known caveats:** with the **8-core unlock, S3 wakes with only 6 cores** (needs the unlock in PEI instead of DXE; fix welcome — meowvvvv/essdee4338, 16–17/11/2026; Several-System1535, 23/11/2026, reddit); jwagnervaz's parallel BIOS-level work fixed S3 resume with 6 cores and got **S4 working with all 8 cores** (PEI restructure; purple-screen-after-resume fixable by script, aiming for BIOS-level fix — jwagnervaz, 23/11/2026) [confirmed: @jwagnervaz, 23/11/2026]. Wake-on-LAN from power-off verified on CachyOS (friendlyhedgehog/cyberfrank1990, 23/11/2026). Bluetooth devices may not work after resume (u/Touchofpisces, 24/11/2026, reddit). See [02 → custom BIOS / unlocks](02-bios-and-firmware.md) for the firmware side.
 
-**Root cause (Jul 2026):** The SMU (System Management Unit) on the BC-250 is a PS5-customized variant, not the standard AMD SMU. Sleep/suspend is handled entirely by the SMU, and Sony customized the sleep commands for PS5 — the BC-250 doesn't have the hardware or firmware to respond to standard AMD sleep commands (ded811, Jul 2026). See [02-BIOS & Firmware](02-bios-and-firmware.md) for SMU reverse engineering progress. **Confirmed again (Oct 2026):** "The BC-250 does not support S3/S4 sleep, that will just crash the machine" (holde, 26/09/2026) [confirmed: @holde, 26/09/2026].
-
-**Workaround:**
+**Workaround (if sleep still fails for you):**
 - Use shutdown/reboot instead of suspend/hibernate
-- ded811 is working on a sleep-like mode using black screen savor + clock minimization
 - Re-enable kscreenlocker/lockscreen after resume (CachyOS)
 - Use USB DAC for audio as fallback (see [08-Display & Audio])
 
@@ -705,6 +703,25 @@ Does not break VRAM or temperature readings. No MangoHud config changes needed.
 **Related in-thread fixes (Sep–Oct 2026):**
 - Black screen on launching 3D games (SteamOS + CachyOS) with the governor's default config: raising the lowest safe-point from 350 MHz @ 700 mV to 350 MHz @ 800 mV stopped the crash-to-black/hard-reset pattern (chickey, 26/09/2026, help-thread/Black Screen Crash — single report, still being tested by the reporter) [confirmed: @chickey, 26/09/2026].
 - Green screens while downloading in Game Mode on a stock board: disabling the Game Mode performance overlay stopped it for one user (kzathan, 06/10/2026); another user's green screens ended after **disabling the ACPI fix** (killingtpaz90765, 07/10/2026 — contradicts the general recommendation, isolated report (open question)); two users fixed recurring green screens by raising undervolted voltages (thefemiurge/davesmitt_, 07/10/2026) — same low-floor root cause as above.
+
+---
+
+## Bazzite 45 Upgrade Cluster (Nov 2026)
+
+- **DKMS blocks the 45 upgrade:** systems with DKMS modules installed cannot update to Bazzite 45 (no solution yet — jaegermeister2011632 + nekirc, 10/11/2026, help-thread/DKMS-45) (open question).
+- **8c/40CU regressions on 45:** previously-stable boards (8c/40CU @ 1850 MHz for days/weeks) black-screen in games; dropping the GPU to 1600 MHz stabilizes. One user fixed it end-to-end by **reinstalling Bazzite** ("rock solid again at 8/40 overclocked to 4ghz/2000mhz" — coffeethulhu42, 17/11/2026); another traces it to the same update (reverting 8c 4 GHz → 3.5 GHz stabilized Far Cry 6 — apeto86, 17/11/2026) (u/Biggamybibba, 16/11/2026, reddit; help-thread mirror 15/11/2026). If 45 broke a working 8c/40CU board, suspect the update before the silicon.
+- **Monitor/resolution shuffle on boot** (monitors swap, wrong resolutions, multiple reboots to fix — lil_gabo, 24/11/2026, help-thread/Bazzite-swaps) (open question).
+- **No Man's Sky graphics bug fixed by 45**, but the bundled async-compute patch pins an older MESA — bypass per game via Steam launch option (cubehacker8107, 11/11/2026; patch "should get redone" — zerosumpr, 15/11/2026). See [07](07-game-benchmarks.md).
+
+---
+
+## Furmark Black-Screens on Full 8c/40CU Unlock (VRM Thermals)
+
+**Symptoms:** board stable in games for hours at 8c/40CU but black-screens within minutes in Furmark; GPU VRM hits ~100 °C after ~2 min (countto3, 15/11/2026, help-thread/full-unlock-furmark).
+
+**Cause:** the GPU/CPU phases have ~40 A current limits and the VRM overheats under synthetic load (dan2wik, 15/11/2026).
+
+**Fix:** cool the VRM — one user cut the stock heatsink to reuse it as a VRM cooler and went from freeze-at-2-min to Furmark-stable (VRM still hot at 93 °C after 20 min @ 1850 MHz/930 mV — countto3, 17/11/2026). Standard 8c/4 GHz + 40CU/2000 MHz settings otherwise (see [04](04-cooling-guide.md) for VRM cooling options).
 
 ---
 
@@ -850,5 +867,5 @@ glxinfo | grep "OpenGL renderer"
 - Always clear CMOS after BIOS flash (source: boot.md, display.md, quick-reference.md)
 - Always disable IOMMU in BIOS (source: boot.md, display.md, stability.md, quick-reference.md)
 - Always use passive DP-to-HDMI for audio (source: display.md)
-- Follow the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-10-29): CachyOS 7.3.x current (`0001` telemetry patch for 8-core), 6.19.x recommended stable, 6.18 LTS fallback — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10 (source: boot.md, display.md, performance.md, quick-reference.md)
-**Last verified: 2026-11-10**
+- Follow the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): CachyOS 7.3.x current (`0001` telemetry patch for 8-core), 6.19.x recommended stable, 6.18 LTS fallback — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10 (source: boot.md, display.md, performance.md, quick-reference.md)
+**Last verified: 2026-11-25**

@@ -87,7 +87,7 @@ Linear walkthrough: purchase → assembly → BIOS flash → OS install → firs
 1. **Linux-first** — a functional-but-experimental Windows 11 driver (`amdgpu-wddm`/Nagi) exists, test-signed with no anticheat support — see [05 → Windows 11 (Experimental)](05-os-installation.md#windows-11-experimental)
 2. **Always clear CMOS** after BIOS flash — settings won't stick otherwise
 3. **Disable IOMMU** in BIOS — broken, causes display failures
-4. **Use kernel 7.3.x (current CachyOS standard) or 6.18 LTS** — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10; on 8-core boards the CachyOS kernel needs its `0001` telemetry patch; roll back via boot menu if an update breaks display (Oct 2026). Canonical table: [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-10-29)
+4. **Use kernel 7.3.x (current CachyOS standard) or 6.18 LTS** — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10; on 8-core boards the CachyOS kernel needs its `0001` telemetry patch; roll back via boot menu if an update breaks display (Oct 2026). Canonical table: [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25)
 5. **Governor voltage: minimum 700 mV** — below that GPU locks to 1500 MHz
 6. **Never use 6-pin to 8-pin PCIe adapters** — fire hazard
 7. **Never use Smokeless_UMAF** — can permanently damage the board
@@ -146,6 +146,15 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 
 ## What's New
 
+**November 2026 (Nov 10–25, Discord 91 channels + Reddit +131 posts):**
+- **Sleep works now** — [superkeka/bc250-sleep](https://github.com/superkeka/bc250-sleep): **S3 ~10 W / S4 ~5 W**; SteamOS fully resumes into the running game, CachyOS wakes hardware-only, one Bazzite report of reboot loops; S3 wakes 6-core-only on 8-core unlocks (BIOS-level fix in progress by jwagnervaz: S3 6c + S4 8c via PEI restructure) ([10](10-troubleshooting.md), [02](02-bios-and-firmware.md)).
+- **Repo stack refresh (MastaG, 10–12/11):** **Mesa 26.2.6 stable / 26.3.0 building**, kernel **7.3.4 / 7.4-rc2 / BORE**; Proton build 420 runs **HLX FSR 4 natively in Vulkan**; **FreeFG 1.4.0** (native DLSS Preset K) + **HelixSR 3.3.0** refreshed (Preset K 3.2 ms, Full +2.5%, GoT 10-bit black screen fixed); **DirectMesh v1.4** current (v1.4.1 withdrawn); emulators `lichii` + new `lichii-bc250` fork; SteamOS toolkit v0.40.1 ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25), [07](07-game-benchmarks.md)).
+- **Nagi tester.38** (12/11): WDDM 2.9, sign-in on GPU, DP re-plug fix, ~40 fixes, PT/ES UI ([05](05-os-installation.md#windows-11-experimental), [11](11-community-and-resources.md)).
+- **Bazzite 45 breaks 8c/40CU boards** (DKMS blocks the upgrade; black screens until clocks drop) — **reinstalling Bazzite fixes end-to-end**; 45 also fixes NMS graphics modulo an async-compute MESA pin ([10](10-troubleshooting.md), [05](05-os-installation.md)).
+- **New game data:** Phantom Blade Zero 60 locked / 70–80 uncapped; OoT Remake via lichii-bc250 40 FPS + FG; RDR2 fog/water fix = back to 512 MB split; GoT VRAM spikes (open); full-unlock Furmark black screens = VRM thermals (cut-heatsink fix) ([07](07-game-benchmarks.md), [10](10-troubleshooting.md), [04](04-cooling-guide.md)).
+- **New projects:** [Project Ariel](https://github.com/cachenetics/project-ariel) (console-style PM4 SDK + footage), FrameCap overlay update (modern/ascii, binary install), Cockpit Pro via Pacman repo, superkeka sleep + KytyPS5 forks, MTSistemi va-api corroboration ([11](11-community-and-resources.md), [06](06-gpu-governor.md)).
+- **Market:** eBay **$165 + $15 shipping sold out, delivered working**; budget PSU picks — used HP 460 W server PSU, LRS-350-12, FSP Dagger 500W SFX ([11](11-community-and-resources.md#price-history-bc-250-board), [14](14-reddit.md)).
+
 **November 2026 (Reddit sweep, Oct 30–Nov 10):**
 - **Console recompiled PC ports now run on the BC-250:** Zelda TotK recomp (`totk-pc-recomp`) ~48–60 FPS, OoT Remake via Eglantine/Lichii emulator ~30 FPS (and the `Hookshot` native recompile ~25 FPS until clock-tuned), Bloodborne (BBport) ~90 FPS @ 1080p no-FG. Switch 2 emulation (Mario Kart World, new Zelda) is still very rough ([07](07-game-benchmarks.md), new repos in [11](11-community-and-resources.md)).
 - **PSU safety:** unbranded/rebranded AliExpress "flex" PSUs can fry the microfit protection circuit or break a custom BIOS flash — single 6-pin, no microfit, no custom BIOS ([03](03-power-supply-guide.md)).
@@ -153,7 +162,7 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 - **New game data:** Driveclub PC port 45–60 FPS (artefacts), BeamNG ~50 FPS, DS Remastered 30–45 FPS, Crimson Desert (needs async-compute fix), RE4 area-dips; see [07](07-game-benchmarks.md).
 
 **October 2026 (Oct 22–29, Discord + Reddit):**
-- **Linux 7.3 + Mesa 26.2.5 land in the bc250 repo** (`pacman -Syu`), and the three Proton packages move to **FreeFG + HelixSR** as the default pair with a per-game upscaler menu; **HelixSR 3.1.0 → 3.2.0** brings **HLX FSR 4** (a faster FSR-4 path) and FreeFG reaches 1.1.4 with optional generated-frame scaling ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-10-29), [11](11-community-and-resources.md)).
+- **Linux 7.3 + Mesa 26.2.5 land in the bc250 repo** (`pacman -Syu`), and the three Proton packages move to **FreeFG + HelixSR** as the default pair with a per-game upscaler menu; **HelixSR 3.1.0 → 3.2.0** brings **HLX FSR 4** (a faster FSR-4 path) and FreeFG reaches 1.1.4 with optional generated-frame scaling ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25), [11](11-community-and-resources.md)).
 - **Space Marine 2 numbers are in** — addresses GitHub issue #1: 40–45 FPS at 1080p (75–80 with frame gen), 15 → 25–30 FPS in the campaign's rippers section with 8 cores + 3.95 GHz, and no gain from dropping every setting to Low ([07](07-game-benchmarks.md#space-marine-2)).
 - **PS5 games run with native GPU execution:** a Kyty fork feeds game command buffers straight to amdgpu — Astro Bot 45–55 FPS, GT7 40–60 FPS (u/Several-System1535, u/icepatfork) ([07 → Emulation](07-game-benchmarks.md#emulation)).
 - **PSVR2 works** after patching DSC wiring into DCN 2.0.1: full SteamVR, both Sense controllers, VRChat 40–55 FPS per eye (u/Neat-Significance275, 29/10) ([08](08-display-and-audio.md#dsc-display-stream-compression--4k120-and-pcvr-sep-2026)).
@@ -178,7 +187,7 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 - **VCN breakthrough:** holde got the actual VCN block doing H.264 (~4 ms encode at 1080p) with a self-signed driver + tweaked BIOS — janky, not reboot-persistent, H.265 still broken, unpublished; VCPU never fetches under stock firmware because the KDB lacks the usage-6 entry and the harvest latch is firmware-written, **not fused** (04/10/2026, [02 → VCN](02-bios-and-firmware.md#vcn-hardware-video-decode))
 - **In-SMU GPU governor works** in dev BIOS builds: 500 MHz idle without any software governor, AVFS at SMU SRAM `0x18760`, proposed defaults 350–2000 MHz; planned for the next community BIOS patch menu (rescuemei/punsh1734, 04–07/10/2026, [02](02-bios-and-firmware.md#smu-governor--injectable-dxe-driver-sep-2026))
 - **DirectMesh 1.3.1 default-on** in CachyOS Mesa (no `RADV_DIRECTMESH=1`; fixes 4K hang); **HelixSR is now the default upscaler** in the bc250 Proton packages (1.4.1) — "fsr4 got obsoleted with helix" (_mastag/hojnikb, 05–09/10/2026); XeFG/XeMFG frame-gen: CP2077 2× = +48% over no FG, Discord-only, no GitHub (iamastrangeloop)
-- **Kernel matrix updated**: 7.2.8/7.2.9 + Mesa 26.2.4 in the bc250 repo; DP audio clock fix merged in 7.2; UGREEN-DP→HDMI audio regression on the patched 7.2 kernel (fixed in 7.3-rc4); SteamOS 3.8.28 → 6.18.50 with OOTB wifi dongles ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-10-29))
+- **Kernel matrix updated**: 7.2.8/7.2.9 + Mesa 26.2.4 in the bc250 repo; DP audio clock fix merged in 7.2; UGREEN-DP→HDMI audio regression on the patched 7.2 kernel (fixed in 7.3-rc4); SteamOS 3.8.28 → 6.18.50 with OOTB wifi dongles ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25))
 - **Superposition 40 CU record 5865** @ 2350 MHz (nhoj0176, confirmed big_trov 07/10/2026); new benchmarks: Star Wars Galactic Racer (1440p locked 60), Witcher 3 RT Ultra + FSR4 (60+ 1080p), Clair Obscur (68–75), Control Resonant w/ XeMFG x4 (80 fps), Geekbench Vulkan 93k–95k ([07](07-game-benchmarks.md))
 - **P5 experimental BIOS caveat:** disables EFI-script changes; ReBAR is only a BIOS option on P5 ([02](02-bios-and-firmware.md#recommended-modded-bios)); "official 5.00 BIOS + runtime unlock" claimed for the upcoming Bazzite suite — unconfirmed
 - Troubleshooting added: `radv_enable_unified_heap_on_apu` breaks VRAM reporting (TLOU), Game Mode D3D12 crashes → `-dx11`, encoding-fix perms on Bazzite 44, repaste "dead board" = dislodged CMOS pins, CPU 50→95 °C spike = TIM/pressure failure, VRM no power-limit only thermal (119 °C trip) + overcurrent, 8-pin connector melts past ~250 W ([10](10-troubleshooting.md), [03](03-power-supply-guide.md))
@@ -262,4 +271,4 @@ Maintained by **katzzero** from BC-250 Discord community data using a semi-autom
 
 *Unofficial — not endorsed by AMD or any community. Prices change often, verify before buying. [Changelog](changelog.md) · [Contribute](CONTRIBUTING.md) · [Discord](https://discord.gg/8eZfFWhczz)*
 
-**Last verified: 2026-11-10**
+**Last verified: 2026-11-25**

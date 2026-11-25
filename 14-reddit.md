@@ -37,6 +37,12 @@ The most popular content by far is finished builds. A few that stood out:
 | [Metalfish T60 AIO build](https://www.reddit.com/r/BC250Gaming/comments/1woy8kf/metalfish_t60_aio_build/) | An off-the-shelf Metalfish T60 case modified to fit a 240 mm AIO; VRAM stays under 60 °C, running 8 cores @ 4 GHz and a 2100 MHz GPU | u/DemolQ, 24/09/2026 |
 | [mosfet.party "Case 1"](https://www.reddit.com/r/BC250Gaming/comments/1w9gc9f/case_1_by_mosfetparty_prototype_reveal/) | An aluminum-frame console-style case with a built-in FSP500 PSU; the board slots in like a graphics card | u/pilim_, 07/09/2026 |
 | [Wake-from-controller circuit](https://www.reddit.com/r/BC250Gaming/comments/1wjeiom/my_bc250_with_a_wakefromcontroller_circuit/) | A small circuit plus controller dock that lets you wake the board from the 2026 Steam Controller; schematics and source included | u/tfabris, 18/09/2026 |
+| [Living-room build (walnut-stained wood)](https://www.reddit.com/r/BC250Gaming/comments/1y4foil/my_living_room_appropriate_build_wood_filament/) | Wood-filament case, sanded + stained walnut — "living room appropriate" | u/confoundedjoe, 24/11/2026 |
+| [BC-250 in a Fractal Terra](https://www.reddit.com/r/BC250Gaming/comments/1xzxlqr/bc250_in_a_fractal_terra/) | ITX-showcase transplant | u/Mobile_Tree4091, 19/11/2026 |
+| [SFX-PSU case with 2×140 mm fans](https://www.reddit.com/r/BC250Gaming/comments/1y2sg9e/hello_to_all_i_want_to_share_with_you_a_case_for/) | Custom case for SFX PSU, one fan for CPU + one for VRAM chips | u/Acceptable-Trash8033, 22/11/2026 |
+| [Microfit bracket model](https://www.reddit.com/r/BC250Gaming/comments/1xzzkgn/new_bc250_microfit_bracket_model/) | 3D model for the Micro-Fit power bracket | u/TheTrain_24, 19/11/2026 |
+| [Closing in on final design](https://www.reddit.com/r/BC250Gaming/comments/1y0hqdc/finally_closing_in_on_my_final_design/) | Iterative custom-case design log | u/Leeeeeeeem, 19/11/2026 |
+| [WIP help wanted](https://www.reddit.com/r/BC250Gaming/comments/1xz05ho/work_in_progress_help_wanted/) | Open build log asking for community input | u/Cardamander, 17/11/2026 |
 | [Portable arcade machine ("Lanboy")](https://www.reddit.com/r/BC250Gaming/comments/1tyg61i/portable_arcade_machine/) | An arcade-style build with a 16" 1200p @ 165 Hz screen, built for a dorm room; files on Printables | u/sgauge, 06/06/2026 |
 | [My first build](https://www.reddit.com/r/BC250Gaming/comments/1w90g6h/my_first_build/) | A quiet air-cooled build (AXP120-X67 + HP server PSU); 38 CU FurMark stays at or below 75 °C @ 2100 MHz | u/grykom, 06/09/2026 |
 | [Minimalistic SFX case](https://www.reddit.com/r/BC250Gaming/comments/1vaozq1/finished_bc250_minimalistic_sfx_case/) | A compact SFX-PSU design with magnetic panels and a proper power-button mod; files on MakerWorld | u/Methsman, 30/07/2026 |
@@ -79,6 +85,14 @@ See also: [02 — BIOS & Firmware](02-bios-and-firmware.md), [04 — Cooling Gui
 - **CEC via the UGREEN adapter on Bazzite**, enabled in the Bazzite Portal app — TV-dependent, worked on a TCL Fire TV (u/Nova2127u, 25/10/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1xen4za/could_this_help_us_with_the_b250/)). Merged into [08](08-display-and-audio.md).
 - **Black screen above ~1700 MHz GPU** under Furmark on an AIO/40-CU board with normal temperatures (u/Character_Lie4, 25/10/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1xf5pzk/black_screen_when_gpu_oc_1700mhz/)) — same instability class covered in [10](10-troubleshooting.md) and [02 → VRM limits](02-bios-and-firmware.md#vrm--power-limit-constraints-oct-2026).
 - **New setup helper:** [borwtf/bc250-tuner](https://github.com/borwtf/bc250-tuner) — core unlock, governor install, undervolt (u/boR-, 29/10/2026). Logged in [11](11-community-and-resources.md#os-toolkits--install-automation).
+- **Nov 10–25 cycle:**
+  - **Sleep solved (repo):** S3 @ ~10 W / S4 @ ~5 W via superkeka/bc250-sleep — SteamOS fully works, CachyOS wakes hardware-only, Bazzite bootloops for one user (u/MrMoonsaultX, 24/11/2026); S3 drops to 6 cores on 8-core unlocks (u/ashley_koxx, u/Several-System1535, u/RoddyUsher, 23–24/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1y33t37/bc250_sleep_solved_5w_10w_from_the_outlet/)). Merged into [10](10-troubleshooting.md) + [02](02-bios-and-firmware.md).
+  - **RDR2 fog/water drops = VRAM split:** back to 512 MB dynamic (stable 60 FPS); CachyOS+MastaG recommended if Bazzite still drops (u/ChillGreenDragon + u/Sudowoodo-Official, 23/11/2026). Merged into [07](07-game-benchmarks.md#red-dead-redemption-2).
+  - **Bazzite 45 breaks 8c/40CU boards; reinstall fixes end-to-end** (u/Biggamybibba, u/coffeethulhu42, u/apeto86, 16–17/11/2026). Merged into [10](10-troubleshooting.md) + [05](05-os-installation.md).
+  - **Best-value PSU right now:** used HP 460 W server PSU + breakout board, Mean Well LRS-350-12, MONTECH Century II 550W, FSP Dagger 500W SFX (FSP500 now $70–90) (u/Throwawayjae thread, 16–20/11/2026). Merged into [03](03-power-supply-guide.md) + [11 price history](11-community-and-resources.md#price-history-bc-250-board).
+  - **BC-250 as a home Linux box: don't** — idle >60 W, no sleep (now dated — see sleep entry), 16 GB shared RAM, weak encode; N100/N150 mini-PC recommended instead (consensus 18/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1xzhwm9/bc250_for_nongaming_home_linux_box/)).
+  - **liichi-bc250 plays OoT Remake at 40 FPS base + 2× FG** with 1700 MHz lock; v21 faster, shimmer reduced (u/Sudowoodo-Official, 22–23/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1y2j5fv/green_hat_kid_lock_80fps_liichibc250/)). Merged into [07](07-game-benchmarks.md#console-titles-recompiled-pc-ports--switch-2-emulation-nov-2026).
+  - Open: DS1 green screen at boot video (u/Sweaty-Pin6090, 21/11, [thread](https://www.reddit.com/r/BC250Gaming/comments/1y28ut7/green_screen_when_playing_ds1/)), OOT stuck at shader compile/OOM (u/Sudowoodo-Official, 18/11), heatsink corner damage ("am I cooked" — cosmetic per replies, u/debeesea, 24/11), RF shielding question (u/GougeM, 18/11), TLOU Part I VRAM query (u/simoneek5224, 18/11), Control Resonant "not enough VRAM" on 2nd build (u/DataFran, 16/11), POST 0x95 boot loop with traces (u/Icy_Expression_7224, 16/11).
 
 ## 4. Community tools & projects
 
@@ -92,6 +106,9 @@ Projects that came up on the subreddit and are worth checking out:
 | [bc250-performanceprofiles](https://github.com/redbeard1083/bc250-performanceprofiles) | Ready-made performance/overclock profiles | u/redbeard1083, 12/03/2026 |
 | [bc250-tuner](https://github.com/borwtf/bc250-tuner) | Setup helper: extra cores, governor, undervolt | u/boR-, 29/10/2026 |
 | [KytyPS5-bc250](https://github.com/superkeka/KytyPS5-bc250) | PS5 game execution with native GPU path | u/Several-System1535, 26/10/2026 |
+| [Project Ariel](https://github.com/cachenetics/project-ariel) | Console-style PM4 SDK for the BC-250 (own loader for dumped PS5 executables; no game content in-repo) + [first footage](https://youtu.be/tMgrfAR31tU) | u/Wellcoj, 16/11/2026 |
+| [bc250-vaapi](https://github.com/MTSistemi/bc250-vaapi) | VA-API video playback improvement — "works great, all on GPU or CPU you can choose" | u/Boricua-vet, 19/11/2026 |
+| [KytyPS5-Native-beta (dmoraza fork)](https://github.com/dmorazasanchez/KytyPS5-Native-beta) | Fork of superkeka's Kitty PS5 with heavy-game fixes (author's board died in transit 13/11 — paused) | u/Mindless_Term_7587, 16–17/11/2026 |
 | [USB-WiFi adapter list](https://github.com/morrownr/USB-WiFi) | A maintained list of USB WiFi adapters that work on Linux — the usual answer to "which adapter should I buy?" | u/kopasz7, 08/02/2026; u/Mercer_Sensei, 19/02/2026 |
 
 More community projects are collected in [11 — Community & Resources](11-community-and-resources.md).
@@ -110,6 +127,7 @@ The subreddit is a live deal-tracking channel, and 2026 saw real price swings. A
 | Oct 2026 | Full price-stack guide: $281.10 AliExpress listing → $40 code (COM40E) → **$47.85 "assuming you purchase a power supply and get the full $200 Cash Back"** via Rakuten; "$47.85 + $55 = $102.85" with PSU (u/Tama47_, 09/10/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1x1idxr/get_bc250_for_under_50_200_rakuten_cash_back/)) — cashback tiers vary, treat the floor price as best-case |
 | Oct 2026 | eBay listings "£175+" noted under a private £125 sale (u/LectureFew3851 thread comments). Discord-side asking prices this window are tracked in [11 → Price History](11-community-and-resources.md#price-history-bc-250-board) |
 | Late Oct 2026 | Tested eBay boards **$200–240**; a US seller with >10 units at **$207**; a **$150** no-BIOS unit ($10 programmer assumed); **$148** paid; a **$70** "joined the club" find; AliExpress ~$207–209 before coupons. Sellers reusing photos and hiking after sales reported (u/xerxes3rd, u/mintchoc0, u/brammmmmmmmm, u/Loud-Breadfruit-8950, u/zerosumpr, 22–27/10/2026, [eBay thread](https://www.reddit.com/r/BC250Gaming/comments/1xg5p2v/ebay_troubles/)) |
+| Mid Nov 2026 | eBay **$165 + $15 shipping — sold out, delivered working** (CA buyer, tracking from Wenatchee WA); $155 offer countered at $160, $150 declined (u/Excellent-Ad-7062, u/KI2000, u/ToppestOfDogs, 16–21/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1xxdtsh/price_alert_165_15_shipping_on_ebay/)) |
 
 Prices move week to week — always check current listings before buying. For parts, people also flagged the Arctic P12 Pro 5-pack for **$18** (u/Rys4k, 21/07/2026), a UK source for Micro-Fit power cables for **£6** (u/ProEntomologist, 08/09/2026), and the **£4.69** VRAM backplate heatsink (u/SpungeMonk, 23/09/2026). See the [README price history](README.md) and [03 — Power Supply Guide](03-power-supply-guide.md) for more.
 
@@ -134,4 +152,4 @@ If you hit one of these, you are not alone — each has a fix elsewhere in this 
 
 *Community roundup compiled from public r/BC250Gaming posts. Credits name the original Reddit users; always follow the linked threads for full context.*
 
-**Last verified: 2026-10-29**
+**Last verified: 2026-11-25**
