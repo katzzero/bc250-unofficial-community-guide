@@ -146,6 +146,6 @@ Steam launch option: `ENABLE_VK_NULLVRS_1=1 %command%`
 
 ## Streaming (Sunshine + Moonlight)
 
-**Black screen after Bazzite 44 update (Aug 2026):** multiple users report Sunshine + Moonlight streams show a black screen in game mode after updating to Bazzite deck 44. Issue persists across SteamOS and CachyOS as well. Cause unknown — may be related to hardware encoder/decoder initialization. Workaround: pyrowave (Vulkan-based encoder) is an alternative that bypasses the hardware encoder entirely (autistic_neckbeard, 24/08/2026).
+**Black screen after Bazzite 44 update (Aug 2026):** Sunshine + Moonlight streams show a black screen in game mode after updating to Bazzite 44 ((@reinxvtuber, 23/08/2026)te deck 44. Issue persists across SteamOS and CachyOS as well. Cause unknown — may be related to hardware encoder/decoder initialization. Workaround: pyrowave (Vulkan-based encoder) is an alternative that bypasses the hardware encoder entirely (autistic_neckbeard, 24/08/2026).
 
 **Last verified: 2026-12-15**

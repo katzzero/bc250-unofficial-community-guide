@@ -356,7 +356,7 @@ sudo ./scripts/bc250-cu-health-test.sh start   # 20 reboots, tests each WGP
 
 ### CU Fault Detection
 
-Doom: The Dark Ages and CS2 are more sensitive than synthetic benchmarks for detecting borderline CU faults. A board that passes Furmark may still crash in these games with unlocked CUs (community reports, May 2026).
+Doom: The Dark Ages and CS2 are more sensitive than synthetic benchmarks for detecting borderline CU faults. A board that passes Furmark may still crash in these games with unlocked CUs ((@hojnikb, 25/05/2026) — CS2 sensitivity to unstable cores; see CU-health testing below).
 
 ### CU Harvest Map
 
@@ -645,7 +645,7 @@ duggasco (research, repo), filippor (independent testing, ignore_cu_harvest), sc
   - MastaG's repo now anchors the state: [linux-cachyos-bc250 **#hardware-video-vcn-parked**](https://github.com/MastaG/linux-cachyos-bc250#hardware-video-vcn-parked) (stylle_us, 20/11/2026).
   - **simpmix's Vulkan-compute H.264 encoder has a release page** ([releases](https://github.com/simpmix/bc250-encoding-decoding-fix/releases) — brian_aniki, 24/11/2026); independent corroboration from reddit that "it now has va-api and it works great. All on GPU or CPU you can choose" via [MTSistemi/bc250-vaapi](https://github.com/MTSistemi/bc250-vaapi) (u/Boricua-vet, 19/11/2026, reddit) — still the stopgap, not the VCN block (see 16–17/09 note above).
 
-- **Progress (Nov 25–Dec 15 2026):** no breakthrough — the block is confirmed **alive but locked**. momoisdog (06/12/2026): "The VCN silicon itself is alive (power islands, clocks, and PSP FW auth all work)… it's stuck behind harvesting and reset locks." Supporting evidence: the BC-250 BootROM was dumped and matches the PS5 checksum (`3d77554f5bdf…`, momoisdog, 05/12/2026); ps5-linux merged a **VCN firmware patcher (PR #44**, 03/12/2026). Active paths: dan2wik's RP2352/RP2350 SPI-interposer TOCTOU rig (remote flash/UART/reset via J4004 `#PROGRAM`, SIO UART on J5) and Shalasere's `vcn-direct-load` runtime SMU path (SMU `0x2A/0x2B` answer `0xFD`); dogi013495 notes the interposer defeats the signature check but the wall is elsewhere — after the 2-write unlock the gasket still drops transactions (25/11–12/12/2026). dizzey0709 (18/11/2026): "not much to discuss before someone makes a breakthrough" — still true (u/Ok-Market-3386 roundup, 11/12/2026, reddit).
+- **Progress (Nov 25–Dec 15 2026):** no breakthrough — the block is confirmed **alive but locked**. (@momoisdog, 06/12/2026): "The VCN silicon itself is alive (power islands, clocks, and PSP FW auth all work)… it's stuck behind harvesting and reset locks." Supporting evidence: the BC-250 BootROM was dumped and matches the PS5 checksum (`3d77554f5bdf…`, (@momoisdog, 05/12/2026)); ps5-linux merged a **VCN firmware patcher (PR #44**, (@7xkq reporting, 03/12/2026)). Active paths: the RP2352/RP2350 SPI-interposer TOCTOU rig ((@dan2wik, 25–26/11/2026)) (remote flash/UART/reset via J4004 `#PROGRAM`, SIO UART on J5) and Shalasere's `vcn-direct-load` runtime SMU path (SMU `0x2A/0x2B` answer `0xFD`); (@dogi013495, 25/11/2026) notes the interposer defeats the signature check but the wall is elsewhere — after the 2-write unlock the gasket still drops transactions (25/11–12/12/2026). "not much to discuss before someone makes a breakthrough" ((@dizzey0709, 18/11/2026), relayed by u/tiga_94, 11/12/2026, reddit).
 
 ### DP4a / INT8 Gating (Oct 2026)
 

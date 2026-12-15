@@ -130,8 +130,8 @@ Pass: `failed` = 0 on every core and spread within ~1% of the median. **Fail:** 
 | Wrong kernel version | Check the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): avoid 6.15.0–6.15.6 and 6.17.8–6.17.10; CachyOS 7.3.x is current (`0001` telemetry patch needed on 8-core), 6.19.x recommended stable, 6.18 LTS fallback |
 | Bad GPU frequency | Boot with `nomodeset`, install governor, remove nomodeset (source: boot.md) |
 | IOMMU enabled | Disable IOMMU in BIOS (source: boot.md, display.md, stability.md) |
-| Green screen (CPU instability) | Try better PSU, different SSD, proper DP cable -- (community report — cause not confirmed; green screen only documented in the ACPI context in stability.md) |
-| Blue artifacts (GPU silicon) | Reduce frequency, may need board replacement -- (community report — artifacts documented, but the "blue = silicon" link is not confirmed in source docs) |
+| Green screen (CPU instability) | Try better PSU, different SSD, proper DP cable -- (cause not confirmed; green screen only documented in the ACPI context in stability.md) |
+| Blue artifacts (GPU silicon) | Reduce frequency, may need board replacement -- (artifacts documented, but the "blue = silicon" link is not confirmed in source docs) |
 
 ---
 
@@ -261,13 +261,13 @@ Also try restoring the default config file: reinstall the governor package or co
 
 **Cause:** Normal UEFI shell prompt during BIOS flash.
 
-**Fix:** Type `Flash.nsh` and press Enter. Note: some keyboard layouts may cause typos (e.g., French keyboards may type `Flqsh.nsh`). -- (community report — najibc, help-thread; also documented in [02-BIOS](02-bios-and-firmware.md))
+**Fix:** Type `Flash.nsh` and press Enter. Note: some keyboard layouts may cause typos (e.g., French keyboards may type `Flqsh.nsh`). -- (najibc, help-thread; also documented in [02-BIOS](02-bios-and-firmware.md))
 
 ---
 
 ## "amdgpu: Unsupported clock type"
 
-**Status:** Harmless message. -- (community report — harmless)
+**Status:** Harmless message.
 
 **Impact:** Almost none. Ignore unless accompanied by GPU timeouts or crashes.
 
@@ -277,7 +277,7 @@ Also try restoring the default config file: reinstall the governor package or co
 
 ## "dal_irq_service_dummy_ack"
 
-**Status:** Benign. Does NOT indicate hardware damage. -- (community report — benign)
+**Status:** Benign. Does NOT indicate hardware damage.
 
 **Fix:** None needed. GPU works normally despite this message.
 
@@ -388,7 +388,7 @@ Key points:
 
 ## KDE Plasma / Qt Crashes
 
-**Cause:** Broken RDSEED instruction on BC-250 hardware (fixed in kernel 6.16+). -- (community report; fixed in kernel 6.16+)
+**Cause:** Broken RDSEED instruction on BC-250 hardware (fixed in kernel 6.16+) ((@astrocast, 08/01/2026); KDE/Qt stack uses RDSEED, Bazzite disables it at boot).
 
 **Fixes:**
 - Update to **kernel 6.16+** (recommended: 6.19.x for VRR/DP audio)
@@ -447,7 +447,7 @@ The newest version of `bc250-cu-live-manager` (June 2026) supports disabling sto
 
 **Symptoms:** Diagonal blue artifacts in multiple games (Sekiro, Cyberpunk, Satisfactory) at default governor settings. No crashes or overheating.
 
-**Cause:** Poorly binned GPU chip that cannot sustain high clocks without artifacts. sajonsmk tested extensively: at 1000MHz/700mV no artifacts, at 1500MHz/1065mV FurMark ran 1.5h without artifacts at 74C, but higher clocks consistently produced blue diagonal artifacts (sajonsmk, help-thread) (community report — single user).
+**Cause:** Poorly binned GPU chip that cannot sustain high clocks without artifacts. sajonsmk tested extensively: at 1000MHz/700mV no artifacts, at 1500MHz/1065mV FurMark ran 1.5h without artifacts at 74C, but higher clocks consistently produced blue diagonal artifacts (sajonsmk, help-thread — single-user report).
 
 **Fix:** This is a hardware limitation -- the chip cannot reliably run above ~1500MHz. Lock the governor to a lower max frequency or accept the artifacts.
 

@@ -145,10 +145,12 @@
 
 | Settings | FPS | Notes |
 |----------|-----|-------|
-| Medium, 6 GB VRAM | ~60 | GPU/CPU around 65C | [confirmed: community reports]
-| 1080p native AA, Medium | 55–60 | Textures Medium, rest Low |
+| Medium, 6 GB VRAM | ~60 | GPU/CPU around 65C | (attribution pending) |
+| 1080p native AA, Medium | 55–60 | Textures Medium, rest Low | (see note below) |
 | 1440p FSR3 Quality | ~55–60 | Similar to 1080p native | [confirmed: @nexgen3d, 09/12/2025]
 | Auto VRAM | Crashes after 5–10 min | Must use 6 GB+ static allocation | [confirmed: @bigmedi, 02/05/2026]
+
+*Note: the 6 GB VRAM and 1080p-native rows above lack a recorded source — (attribution pending), queued for the next export sweep.*
 
 **Fix:** Add kernel params: `ttm.pages_limit=3959290 ttm.page_pool_size=3959290`
 
@@ -443,7 +445,7 @@ The biggest community event of this window: GTA VI runs on the BC-250 through **
 | Spider-Man 2 | Out-of-memory crash with 512MB VRAM. Fixes (help-thread): set 6GB static VRAM in BIOS (_nk10), add TTM kernel params (hojnikb), run 32GB swap script from NexGen3D repo, lower in-game settings (zerosumpr), or add DXVK config overrides (newgbaxl) |
 | Expedition 33 (Clair Obscur) | Crashes with 512 MB VRAM -- use 6 GB static allocation or `RADV_DEBUG=nohiz` | Community report | [confirmed: @fforduck, 12/05/2026]
 | Expedition 33 (Clair Obscur) — 40 CU | 35 → 60 FPS | "40cu boosted my expedition 33 35 fps to 60" [confirmed: @josuee34, 14/08/2026] |
-| Palia | Crashes without workaround (swap may help) (dillydilly_91, 23/02/2026) | Community report |
+| Palia | Crashes without workaround (swap may help) | (@dillydilly_91, 23/02/2026) |
 
 **EAC / Epic note (Oct 2026):** Epic Games shipped a **native-Linux launcher preview** with upgraded EAC (GamingOnLinux, 14/10/2026 — u/A7XFAN1998, reddit); Fortnite for Linux was announced alongside. However the launcher preview requires **Secure Boot + TPM 2.0 + IOMMU**, which the BC-250's platform does not provide in a stock BIOS — treat "Fortnite soon on BC-250" as an (open question), not a working path (u/Jakdaw1, 14/10/2026, reddit).
 
@@ -618,12 +620,12 @@ nexgen3d runs liquid cooling (MSI AIO), CachyOS, SMU governor. 24 CU community t
 |------|--------|-----|------|
 | Furmark VK 1080p | 1200 MHz | 60 FPS at 73C | big_trov |
 | Furmark VK 1440p | 2000 MHz | 91 FPS at 90C | big_trov |
-| Doom TDA | 1440p, 40 CU | Same FPS as 1080p before unlock | Community report |
+| Doom TDA | 1440p, 40 CU | Same FPS as 1080p (Reckoning benchmark, 1080p + 1440p runs) | (@big_trov, 23/02/2026) |
 | **007 First Light** | **1440p Medium + FSR** | **72 FPS** | **big_trov, paul_lionking (May 2026)** |
 | **007 First Light** | **1440p Medium no FSR** | **48 FPS** | **big_trov (May 2026)** |
 | **007 First Light** | **1080p High no FSR** | **60 FPS locked** | **paul_lionking (May 2026)** |
 | Forza Horizon 6 | 3840x1600 | ~60 FPS | paul_lionking (May 2026) |
-| Forza Horizon 6 | 1080p Ultra, 40 CU | ~60 FPS | Community report |
+| Forza Horizon 6 | 1080p Ultra, 40 CU | ~60 FPS | (@codyrainy, 27/05/2026) |
 | **Monster Hunter Wilds** | **1080p Medium + FSR Frame Gen** | **50-60 FPS** | **irontsuki (Jun 2026)** |
 | **Death Stranding 2** | **High settings** | **40-60 FPS** | **gaboggamer (Jun 2026)** |
 | **Death Stranding 2** | **3440x1440 Medium-High + PICO + FSR FG** | **60 FPS** | **dartzon (Jun 2026)** |
@@ -633,7 +635,7 @@ nexgen3d runs liquid cooling (MSI AIO), CachyOS, SMU governor. 24 CU community t
 | **Shadow of the Tomb Raider** | **4K Highest + CAS (50% scale)** | **~63 FPS** | **bytepond (Jun 2026)** |
 | **FF7 Remake** | **1080p High** | **80-90 FPS** | **nataliezaki (Jun 2026)** |
 | **FF7 Remake** | **1440p, 120 FPS cap** | **Solid, rare stutter to 50** | **zerosumpr (Jun 2026)** |
-| Helldivers 2 | 40 CU, 2350 MHz | Stable | Community report |
+| Helldivers 2 | 40 CU, 2350 MHz | Medium preset, fixed 60 FPS, no issues on busy levels | (@vvaaron, 24/11/2025) |
 | RE4 Remake (2023) | 40 CU, 1750 MHz | ~60 FPS stable (dbkretro, Aug 9 2026 — Bazzite + governor + 8-core/40 CU unlock). |
 
 > **Efficiency insight (big_trov):** More CUs at lower clocks match the performance of fewer CUs at higher clocks, at lower temperature and power. 40 CU @ 1200 MHz = 60 FPS (73C, 30W less than 24 CU @ 2000 MHz achieving same FPS).
@@ -682,9 +684,9 @@ Oct–Nov 2026 brought a new compatibility class: **native-PC decompilation/reco
 
 | Game | Result | Config / notes | Source |
 |------|--------|----------------|--------|
-| **Star Citizen** | don't bother — very CPU-heavy, 20-min first loads, 8–10 min after | full 8c/40CU unlock tested | u/SuenoXIII, 30/11/2026, reddit |
-| **Neural rendering (DLSS5/AMD-NR ports)** | nothing works on RDNA2/BC-250 beyond upscaling + frame-gen | all such ports target newer archs; HelixSR/FSR4 forks cover only upscale/FG | u/david30121, 30/11/2026, reddit |
-| **Path of Exile 2** | weak report — "too CPU weak, even my 5600X3D struggles" (not BC-250-tested) | treat as not recommended (open question) | u/Kenavru, 10/12/2026, reddit |
+| **Star Citizen** | don't bother — very CPU-heavy, 20-min first loads, 8–10 min after | full 8c/40CU unlock tested | (u/SuenoXIII, 30/11/2026, reddit) |
+| **Neural rendering (DLSS5/AMD-NR ports)** | nothing works on RDNA2/BC-250 beyond upscaling + frame-gen | all such ports target newer archs; HelixSR/FSR4 forks cover only upscale/FG | (u/david30121, 30/11/2026, reddit) |
+| **Path of Exile 2** | weak report — "too CPU weak, even my 5600X3D struggles" (not BC-250-tested) | treat as not recommended (open question) | (u/Kenavru, 10/12/2026, reddit) |
 
 
 

@@ -104,7 +104,7 @@ Source: elektricM cooling.md (Fin Removal - High Risk Modification)
 | **Noctua NF-F12 iPPC-3000** | 7.63 mmH2O | 750-3000 | 110 CFM | 43.5 dBA | Premium industrial. Highest static pressure. |
 | **Noctua NF-A12x25** | 2.34 mmH2O | Up to 2000 | 60.1 CFM | 22.6 dBA | Quietest premium option. |
 | **Arctic P14 PWM** | 2.40 mmH2O | Up to 1700 | 72.8 CFM | 38 dB(A) | Larger 140mm - covers more heatsink area. |
-| **Wathai 120mm Blower** | 0.81-1.35 mmH2O | Up to 3000 | 25-38 CFM | 25-45 dB(A) | Blower style. Not ideal for main cooling. (community report — not in elektricM) |
+| **Wathai 120mm Blower** | 0.81-1.35 mmH2O | Up to 3000 | 25-38 CFM | 25-45 dB(A) | Blower style. Not ideal for main cooling. (attribution pending) |
 | **Arctic S12038-8K** | Server fan | Up to 8000 | Very high | Very high | "At 68% speed spanks a P12 Pro" (paul_lionking, May 2026) |
 
 Source notes on fan specs:
@@ -153,7 +153,7 @@ dartzon (May 2026) used a Thermalright Peerless Assassin 120 with 3D-printed mou
 | **Zip ties** | Simplest, no mods | Can slip; less secure |
 | **Screws (factory holes)** | Most secure | Requires drilling/cutting (elektricM warns NOT to drill heatsink) |
 | **Aluminum HVAC tape** | Seals air leaks, good contact | Hard to remove. Real result: widdlemama "attach my P12 to the heatsink using aluminium foil tape and my temps in Clair Obscur went from 75 to 62" (flex-chat, 09/06/2026) |
-| **CPU cooler brackets** | Repurposed arms | May not fit perfectly (community report — not in elektricM) |
+| **CPU cooler brackets** | Repurposed arms | May not fit perfectly — test-fit before final assembly (attribution pending) |
 | **3D printed shroud** | Best airflow, clean look | Requires 3D printer |
 
 Primary methods (zip ties, 3D printed shroud, cardboard/foam shroud) are from elektricM cooling.md (Fan Mounting Options). Screws into heatsink: elektricM warns "Do not drill holes in the heatsink fins to screw fans directly."
@@ -165,7 +165,7 @@ Primary methods (zip ties, 3D printed shroud, cardboard/foam shroud) are from el
 - **Push + pull** (one each side) > push + push
 - **92mm fan on back** helps with backplate VRAM cooling
 
-(community advice — not in elektricM; 92mm fan advice from elektricM's secondary fan section)
+(92mm fan advice: see elektricM cooling guide, secondary fan section)
 
 ---
 
@@ -187,7 +187,7 @@ Source: elektricM cooling.md (Memory Thermal Pad Replacement: "1.5mm on front of
 4. Torque heatsink screws evenly (cross pattern)
 5. **First boot may show 80-90C** - this is normal, it "cooks in" during initial thermal cycles
 
-(community-tested process — not in elektricM; first-boot behavior from community/Discord)
+(attribution pending)
 
 **Genuine vs. look-alike pads (Oct 2026):** genuine Honeywell PTM7950 is **grey**; pink/red pads sold as "PTM" are usually an older Honeywell phase-change material or a third-party equivalent — still usable, but not the same product. Feihonda's green PTM and comparable third-party pads test close to Honeywell's (d0c, 27/10/2026); "there are many manufacturers of PTMs that are comparable to Honeywell ptm7950 in terms of performance" (d0c, 27/10/2026) [confirmed: @d0c, 27/10/2026].
 
@@ -198,7 +198,7 @@ Source: elektricM cooling.md (Memory Thermal Pad Replacement: "1.5mm on front of
 - **Fehonda LTP81** or similar
 - Self-squeezes to correct thickness - no measuring needed
 - Apply generously
-- "I stopped using thermal pads for everything. I use thermal putty." - community member (community report — not in elektricM)
+- "I stopped using thermal pads for everything. I use thermal putty." — (biohazardv2.0, 08/05/2025)
 
 ### Thermal Paste Rankings (if not using PTM7950)
 
@@ -230,7 +230,7 @@ If you hit 90C+ under load but the heatsink feels cold to the touch, you likely 
 
 Source: elektricM cooling.md (Safe Operating Temperatures table)
 
-### Community Gaming Temperature Ranges (community consensus — not in elektricM)
+### Community Gaming Temperature Ranges
 
 | Range | Assessment |
 |-------|------------|
@@ -240,7 +240,7 @@ Source: elektricM cooling.md (Safe Operating Temperatures table)
 | 85-90C | Throttling zone |
 | 100-110C | Critical - shutdown imminent |
 
-### Stress Test Temperatures (Furmark) (community report — not in elektricM)
+### Stress Test Temperatures (Furmark)
 
 | Temp | Assessment |
 |------|------------|
@@ -285,7 +285,7 @@ The J4003 header connects to the power distribution board and provides PWM/tach 
 5. Optional: 92mm fan on backplate for VRAM cooling
 6. Fan curve: 30% at 40C - 50% at 60C - 75% at 70C - 100% at 80C
 
-(community consensus — not in elektricM as a numbered list)
+(attribution pending)
 
 ---
 
@@ -351,4 +351,4 @@ Sources: elektricM cooling.md (Backplate VRAM Cooling Solutions), iamdarkyoshi (
 
 Per-chip GDDR6 temperature monitoring is now available via SMU/UMC MR3 reading (8 chips + hotspot/average, P3.00 BIOS only) — see canonical details in [02-BIOS & Firmware → GDDR6 Per-Chip Temperature Reading via SMU/UMC (MR3)](02-bios-and-firmware.md#gddr6-per-chip-temperature-reading-via-smuumc-mr3-sep-2026) (pan_rijovich, 12/09/2026). The reading is integrated as opt-in in [BC250-Telemetry v0.3](../03-power-supply-guide.md#vrm-telemetry-via-i2c-pmbus--web-dashboard) (`--memory-temp`; punsh1734, 13/09/2026). Use it to validate backplate cooling — e.g., chip #3 can run ~10 °C above others at idle (_fanoush_, 13/09/2026); GPU at 88 °C while most RAM chips run lower is expected (dmooney65, 12/09/2026).
 
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**
