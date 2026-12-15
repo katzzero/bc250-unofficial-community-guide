@@ -441,6 +441,7 @@ The biggest community event of this window: GTA VI runs on the BC-250 through **
 | Game | Reason | Source |
 |------|--------|--------|
 | Fortnite | Easy Anti-Cheat on Linux -- cannot run | elektricM docs |
+| League of Legends | Vanguard kernel anticheat -- Riot ships no Linux build, and Vanguard refuses VMs/unsigned drivers; the test-signed Nagi driver cannot satisfy it | (u/Biggamybibba, 31/08/2026, reddit) |
 | Final Fantasy VII Rebirth | "DX12 is not supported on your system" -- game checks for specific GPU compatibility, no fix for BC-250 yet | elektricM docs |
 | Spider-Man 2 | Out-of-memory crash with 512MB VRAM. Fixes (help-thread): set 6GB static VRAM in BIOS (_nk10), add TTM kernel params (hojnikb), run 32GB swap script from NexGen3D repo, lower in-game settings (zerosumpr), or add DXVK config overrides (newgbaxl) |
 | Expedition 33 (Clair Obscur) | Crashes with 512 MB VRAM -- use 6 GB static allocation or `RADV_DEBUG=nohiz` | Community report | [confirmed: @fforduck, 12/05/2026]

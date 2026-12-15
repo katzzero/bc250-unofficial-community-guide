@@ -21,6 +21,9 @@ Discord: 98 channels (`--after 2026-11-24`, msgs through 15/12); cursor 2026-11-
 - **12:** Moraine **v0.8** (12/12/2026) + A/B update plan; Ninnix/q36 how-to (`inkling-2-mini-gsq`, `download_model.sh`, `BC250.md` — u/nicolodeva, 08/12/2026, reddit); NixOS-bc250 turnkey LLM installer ((@kappawaii, 11/12/2026); disk-step request (@filippor, 14/12/2026)); Qwen3.6-35B REAP-pruned lead (u/MachineZer0, 09/12/2026, reddit) (unverified).
 - **Watchlist reconciliation (15/12/2026):** HelixSR **v3.4.1** (17/11), FreeFG **v1.4.0** (12/11), Nagi **tester.39v6** (today), governor **v0.4.15**, Control Center **v1.23.1** (01/12), steamos toolkit **v1.15.0** (10/12), Moraine **v0.8** (12/12), MastaG kernel pushed 15/12 (7.3.8 seen in the wild 13/12). Pins refreshed to latest-release + as-of phrasing.
 
+### League of Legends check (no entry -- negative result logged)
+Searched all Discord + Reddit archives for League of Legends on BC-250 at maintainer request. No verified run exists: u/Biggamybibba (31/08/2026, reddit) lists LoL/Valorant as unrunnable; imeden (.strykur shot down by hadexzz) confirms Linux-side absence. The only "news" is doorangyee_22962 (04/10/2026, Discord) relaying an unnamed "he mentioned that next week could play League of Legends" -- second-hand, no source, no follow-up in 2 months: excluded as unverifiable. Added LoL as a first-class negative entry in 07 Games That Don't Work (Vanguard wall + test-signed Nagi), mirrored in README. No benchmark row -- there are no FPS numbers to record.
+
 ### Excluded (this window)
 ### 4. Attribution sweep — "community report" without names (02,04,05,06,07,08,10,11,12)
 Maintainer audit found anonymous community attributions across the guide. Recovered from exports where possible and fixed in this commit:

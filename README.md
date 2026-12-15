@@ -153,6 +153,7 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 - **Nagi tester.39** — `bc250-stage.efi` per-module toggles, Secure Boot PCR 7 + EK status, uninstall quirk ([05](05-os-installation.md), [11](11-community-and-resources.md)).
 - **VCN: alive but locked** — silicon + PSP auth work; harvest/reset locks hold (BootROM checksum matches PS5; ps5-linux PR #44) ([02](02-bios-and-firmware.md)).
 - **More game data:** MKW recomp 50–60 FPS 2P, Longshot v4 OoT 60 FPS, Uncharted recomp ~50 FPS; Star Citizen a no-go ([07](07-game-benchmarks.md)).
+- **League of Legends: not playable, by design** -- Vanguard kernel anticheat (same wall as Valorant); no verified run exists in Discord/Reddit to date -- see [Games That Don't Work](07-game-benchmarks.md#games-that-dont-work). Rumors of imminent support are unverified hearsay.
 - **PSU/build notes:** Sony PS3 PSU works (12 V/32 A); Micro-Fit→XT30/XT60 mods; MST StarTech MST14DP122HD OOTB on Bazzite; Bazzite 45 wipes unlocks — re-apply after upgrade.
 
 **November 2026 (Nov 10–25, Discord 91 channels + Reddit +131 posts):**
