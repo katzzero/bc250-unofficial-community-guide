@@ -126,6 +126,11 @@ The BC-250's generation speed is comparable to an RTX 3070 Mobile (63.64 tok/s) 
 - **Moraine thread notes (Nov 2026):** repo source ships **zipped** (source inside the zip, not obvious — hashtagoctothorp/hojnikb, 09/11/2026); `read_raw_unsafe: Falling back to buffered IO due to Bad address` on DIO/nvme under investigation (bad-sector vs block-config suspects, 09/11/2026 — open). New inference repos on the radar: [Trecto34/llama-inkling2-vulkan](https://github.com/Trecto34/llama-inkling2-vulkan) and [bsaleh03/ASCII-Condensed-prune-tools](https://github.com/bsaleh03/ASCII-Condensed-prune-tools) (Nov 2026).
 - **Idle power of inference boxes:** GDDR6 alone draws ~25–35 W continuously (no dynamic clock switching); setting memory P-state 0 instead of 3 halves wall idle (~60→30 W) at a bandwidth cost; power-rail breakdown at idle: ~31 W CPU+GPU vs ~62 W rest-of-card (dan2wik, 06/10/2026) — see [06 → SMU Performance Profile Tuning](06-gpu-governor.md#smu-performance-profile-tuning-power-savings).
 
+- **Moraine v0.8 (12/12/2026, latest):** A/B-style in-place update system in the works ("similar to how embedded devices do it" — hojnikb, 14/12/2026); config consolidation into `~/home` discussed so a wipe-and-copy migrates settings (hojnikb/_fanoush_/filippor, 13–14/12/2026). Reconciled via release page (latest **v0.8**, 12/12/2026).
+- **Ninnix/q36 how-to (Dec 2026):** run model `inkling-2-mini-gsq` via `download_model.sh`, full guide at `q36/docs/BC250.md` ("use model inkling-2-mini-gsq… ask your favourite agent" — u/nicolodeva, 08/12/2026, reddit).
+- **NixOS-bc250 turnkey LLM installer (Dec 2026):** auto-installer for turnkey BC-250 LLM hosting (kappawaii, 11–14/12/2026) — disk-selection step requested by filippor; normal (non-auto) installer possible on request.
+- **Qwen3.6-35B REAP-pruned lead:** [machinez/Qwen3.6-35B-REAP](https://huggingface.co/machinez/Qwen3.6-35B-REAP-Pruned-ratio-0.5) (50% pruned) runs "really well and fast" per the author; needs a Qwen4-35B REAP+quant pass that hasn't happened yet (u/MachineZer0, 09/12/2026, reddit) (unverified — single report).
+
 ### ROCm vs Vulkan Comparison
 
 hammercoral's benchmarks on a single BC-250 (Discord):
@@ -262,4 +267,4 @@ The BC-250 ships with 24 of 40 RDNA2 CUs active (16 harvested). These can be re-
 
 Last modified: 2026-09-03
 
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**

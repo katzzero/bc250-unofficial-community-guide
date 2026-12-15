@@ -53,6 +53,7 @@ Server PSUs offer excellent value but require a breakout board (~$10-20) and wir
 |-------|---------|---------|-------|-------|
 | **HP DPS-800GB** | 800W | Works | Cheap (secondhand) | Very loud, requires breakout board |
 | **Delta DPS-750RB** | 750W | Works | Cheap (secondhand) | Very loud |
+| **Sony PS3 PSU (fat, ADP-300ER class)** | ~382W (12 V / 32 A) | ✅ Works | Salvage | "Got PSU from a dead PS3 Fat… and it works great" at 40 CU 1700 MHz + 8c @ 3850 MHz; add a small fan, it runs warm (u/Thanousin, 15/12/2026, reddit) |
 | **HPE HSTNS-PL14** | 460W | Works | Cheap (secondhand) | "I have an HSTNS PL14 (460W) and it works fine on my side so far" (.strongpotato, 25/09/2026). **Buy the PL14 (common slot), not the PC40** — PC40 uses the flex-slot connector typical breakouts don't support, and lacks a documented 12VSB rail (serverror/snoop05/_fanoush_, 25–26/09/2026) |
 | **HPE HSTNS-PC40** | 500W | ⚠️ Flex-slot — avoid | Cheap | "People lament buying flex slot without realizing the difference and then not being able to use typical resources… unless you have a really good reason, get the PL14" (serverror, 25/09/2026) |
 | **Dell D750E-S7 (Titanium)** | 750W | ❌ Does NOT work standalone | Dirt cheap | Needs more than PS_ON+PS_KILL low: greens for ~10 s then kills outputs and blinks amber, even with the BC-250 as load — "requires some advanced 'OK' signal from the actual server" (two units behave identically) (hecto_77113, 28/09/2026) [confirmed: @hecto_77113, 28/09/2026]. HP 750 W works fine as the practical substitute (same user) |
@@ -208,6 +209,8 @@ ________________________
 
 The BC-250 has proprietary onboard Micro-Fit 3.0 power ports (`J2000` and `J2001`) that can supplement the PCIe connector. These provide additional power delivery paths to the board, reducing load on the PCIe 8-pin cable. Old Lamer (YouTube) demonstrated using them as alternate power delivery to avoid melted cables.
 
+**Micro-Fit → XT30/XT60 conversions (Dec 2026):** two builders replaced the Micro-Fit connectors outright — one desoldered a Micro-Fit and wired two XT30s (30 A rated each; wires are the real limit), the other swapped to a single XT60, "easily enough alone to deliver all the power the board needs" (u/Mr_N4b0, u/Single-Order-8851, 05/12/2026, reddit). Connectors feel fragile the way they were mounted — epoxy or board-direct mounting recommended. (Advanced mod — desoldering required.)
+
 **Important context:** The boards were originally designed to be powered through these Micro-Fit connectors in the mining chassis. The PCIe 8-pin was NOT the primary power path in original use — it was added for repurposing (keroppl_wizard, Jul 2026). Running 40 CU + CPU OC through a single PCIe 8-pin means the connector carries far more current than ever intended.
 
 **Connector Selection Guide:**
@@ -326,4 +329,4 @@ By punsh1734. Monitor per-rail VRM/PMIC voltage, current, power and temperature 
 
 *Sources: elektricM/amd-bc250-docs hardware/power.md (primary), FSP spec sheets (80+ Platinum verified), Mean Well official specs (LOP-400/500/600 datasheets), Discord community (nexgen3d, gennro, essdee4336, big_trov, dznuts, hecto_77113, capt.cat_13, astrocast, cyrixblack, fforduck, .strykur, wisserbasser, .dexik, _nk10, leafjerky, greatapo, pilimmm, victorhu, huzhekun, az4521, djanice1980, awalol, Thunkar, punsh1734, perubb, seb.gauge, hojnikb, pan_rijovich). Discord sources verified from export files Jan-Sep 2026.*
 
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**

@@ -93,6 +93,13 @@ See also: [02 — BIOS & Firmware](02-bios-and-firmware.md), [04 — Cooling Gui
   - **BC-250 as a home Linux box: don't** — idle >60 W, no sleep (now dated — see sleep entry), 16 GB shared RAM, weak encode; N100/N150 mini-PC recommended instead (consensus 18/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1xzhwm9/bc250_for_nongaming_home_linux_box/)).
   - **liichi-bc250 plays OoT Remake at 40 FPS base + 2× FG** with 1700 MHz lock; v21 faster, shimmer reduced (u/Sudowoodo-Official, 22–23/11/2026, [thread](https://www.reddit.com/r/BC250Gaming/comments/1y2j5fv/green_hat_kid_lock_80fps_liichibc250/)). Merged into [07](07-game-benchmarks.md#console-titles-recompiled-pc-ports--switch-2-emulation-nov-2026).
   - Open: DS1 green screen at boot video (u/Sweaty-Pin6090, 21/11, [thread](https://www.reddit.com/r/BC250Gaming/comments/1y28ut7/green_screen_when_playing_ds1/)), OOT stuck at shader compile/OOM (u/Sudowoodo-Official, 18/11), heatsink corner damage ("am I cooked" — cosmetic per replies, u/debeesea, 24/11), RF shielding question (u/GougeM, 18/11), TLOU Part I VRAM query (u/simoneek5224, 18/11), Control Resonant "not enough VRAM" on 2nd build (u/DataFran, 16/11), POST 0x95 boot loop with traces (u/Icy_Expression_7224, 16/11).
+  - **Nov 25–Dec 15 cycle:**
+  - **GTA VI runs on the BC-250 via KytyPS5-Native** — MastaG nightly (needs his CachyOS kernel) or superkeka Beta 11: 1080p ~30 base / ~60 with FG, stock 6-core/40CU ~55 W build, 1440p native on MastaG builds. Full per-build table in [07](07-game-benchmarks.md#gta-vi-on-bc-250-via-kytyps5-native-dec-2026). Engine only, own dump required — no game files linked, ever.
+  - **Safe 7/8-core unlock:** [L33TDUDE/BC250-safe-core-unlock](https://github.com/L33TDUDE/BC250-safe-core-unlock) tests each extra core, keeps the good one(s) (u/l33tdude, 09/12/2026).
+  - **Bazzite 45 wipes GPU/CPU unlocks** — re-apply 40 CU + 8-core after upgrading (u/mossyrocks1969, 10/12/2026). Merged into [10](10-troubleshooting.md).
+  - **New engine rows:** MKW native recomp 50–60 FPS 2P (u/fragment_me, 01/12/2026), Longshot v4 OoT 60 FPS no FG (u/OddReflection2121, 07/12/2026), Uncharted recomp ~50 FPS (u/GamerTechDude, 10/12/2026). Star Citizen a no-go; neural rendering (DLSS5/NR ports) doesn't work on RDNA2 beyond upscale/FG. See [07](07-game-benchmarks.md).
+  - **Nagi tester.39 line + Secure Boot/EK status** (PCR 7 rejected, EK fix planned) and **VCN alive-but-locked** state — logged in [02](02-bios-and-firmware.md), [05](05-os-installation.md), [11](11-community-and-resources.md).
+  - **PSU/build bits:** Sony PS3 fat PSU works (12 V/32 A); Micro-Fit→XT30/XT60 conversions; StarTech MST14DP122HD dual-HDMI hub works OOTB on Bazzite; Gamescope crashes from stale `bc250_memcfg` vs BIOS UMA.
 
 ## 4. Community tools & projects
 
@@ -106,6 +113,8 @@ Projects that came up on the subreddit and are worth checking out:
 | [bc250-performanceprofiles](https://github.com/redbeard1083/bc250-performanceprofiles) | Ready-made performance/overclock profiles | u/redbeard1083, 12/03/2026 |
 | [bc250-tuner](https://github.com/borwtf/bc250-tuner) | Setup helper: extra cores, governor, undervolt | u/boR-, 29/10/2026 |
 | [KytyPS5-bc250](https://github.com/superkeka/KytyPS5-bc250) | PS5 game execution with native GPU path | u/Several-System1535, 26/10/2026 |
+| [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) | Kyty fork tuned for the BC-250 (needs MastaG kernel); GTA VI slowdowns-fixed build | u/Masta-G, 04/12/2026 |
+| [BC250-safe-core-unlock](https://github.com/L33TDUDE/BC250-safe-core-unlock) | Per-core 7/8-core unlock tester | u/l33tdude, 09/12/2026 |
 | [Project Ariel](https://github.com/cachenetics/project-ariel) | Console-style PM4 SDK for the BC-250 (own loader for dumped PS5 executables; no game content in-repo) + [first footage](https://youtu.be/tMgrfAR31tU) | u/Wellcoj, 16/11/2026 |
 | [bc250-vaapi](https://github.com/MTSistemi/bc250-vaapi) | VA-API video playback improvement — "works great, all on GPU or CPU you can choose" | u/Boricua-vet, 19/11/2026 |
 | [KytyPS5-Native-beta (dmoraza fork)](https://github.com/dmorazasanchez/KytyPS5-Native-beta) | Fork of superkeka's Kitty PS5 with heavy-game fixes (author's board died in transit 13/11 — paused) | u/Mindless_Term_7587, 16–17/11/2026 |

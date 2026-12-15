@@ -109,6 +109,7 @@ VRR is now achievable through multiple paths:
 | Adapter | Display-out | DP | Display | Audio | Notes |
 |---------|-------------|----|---------|-------|-------|
 | StarTech MST14DP122DP | DP (2) | 1.4 | Yes | Yes | Worked consistently across different monitors/cables |
+| StarTech MST14DP122HD | 2× HDMI | — | Yes | Yes | Works out of the box on Bazzite, extended desktop with no config (u/ZealousidealRide9102, 03/12/2026, reddit) |
 | Monoprice 21972 | DP (2) | 1.2 | Mirror only | Yes | Unable to extend displays |
 | ENBUER | DP (2) | 1.2? | Mirror only | Yes | Unable to extend displays |
 | Generic | HDMI (2) | N/A | No | No | No video or audio |
@@ -147,4 +148,4 @@ Steam launch option: `ENABLE_VK_NULLVRS_1=1 %command%`
 
 **Black screen after Bazzite 44 update (Aug 2026):** multiple users report Sunshine + Moonlight streams show a black screen in game mode after updating to Bazzite deck 44. Issue persists across SteamOS and CachyOS as well. Cause unknown — may be related to hardware encoder/decoder initialization. Workaround: pyrowave (Vulkan-based encoder) is an alternative that bypasses the hardware encoder entirely (autistic_neckbeard, 24/08/2026).
 
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**

@@ -131,6 +131,7 @@
 **8-core 40CU RDR2 (dbkretro, Jul 30 2026):** 1080p, decent quality settings — near 60 FPS with main dip during snow scenes. GPU bound in most scenarios but less stutter in city areas with extra cores.
 
 **8-core 38CU RDR2 benchmark (sho.ta, Aug 13 2026):** ~65 FPS in benchmark, 55–85 real FPS, High-Ultra 1080p on Bazzite with **0.5/15.5 memory split** (38 CU @ 1900 MHz 900 mV, 8 cores @ 3.85 GHz 1150 mV). "Timegraph is smooth most of the time" — FPS drops significantly in Saint Denis (~40–45 FPS) with spiky timegraph due to poor CPU performance.
+**RDR2 + HelixSR/DLSS warning (Dec 2026):** SteamOS, DX12, 1080p max, FSR disabled is stable-but-hot on stock 512 MB dynamic; enabling HelixSR w/ DLSS crashes on scene/mission changes with no error, board fully crashes (u/glasscoww, 02/12/2026, reddit) (open question).
 
 **VRAM split doubles 1440p performance (Sep 2026):** jamdoggie's 40 CU/8c CachyOS board ran "40 fps in most areas of rdr2 at 1440p native" with ~30–40% GPU utilization; switching the BIOS split to **512 MB dynamic** produced 80–90 fps in the benchmark with full GPU utilization (25/09/2026) [confirmed: @jamdoggie, 25/09/2026]. big_trov's explanation: the default 8/8 fixed split lets the game map up to 12 GB, starving system RAM and forcing swap; the 512 MB setting caps GPU use at ~8 GB and leaves RAM for the OS (25/09/2026) — see [02 → VRAM Allocation Options](02-bios-and-firmware.md#vram-allocation-options).
 
@@ -395,6 +396,28 @@ Runs on CachyOS with Proton Experimental, 40 CU, lower settings (biohazardv2.0).
 | RPCS3 (PS3) | Good for lighter titles | elektricM docs |
 | **KytyPS5-native (PS5)** — Astro Bot | 45–55 FPS on a heavy level | Community Kyty fork with the Vulkan renderer removed: "the game's own command buffers and shaders go directly to the GPU through amdgpu driver, so the GPU side isn't emulated at all"; CPU side is HLE. (u/Several-System1535, 26/10/2026, reddit) [repos: `superkeka/KytyPS5-bc250`] |
 | **KytyPS5-native (PS5)** — Gran Turismo 7 | 40–60 FPS | "there is still some freeze in GT and lags on Astro Bot when shaders are compiling, but it is very playable" (u/icepatfork, 28/10/2026, reddit); a "KytyPS5-Native" release landing ~60 FPS was announced 29/10/2026 (u/Several-System1535, reddit) |
+### GTA VI on BC-250 via KytyPS5-Native (Dec 2026)
+
+The biggest community event of this window: GTA VI runs on the BC-250 through **KytyPS5-Native** (BC-250 builds: [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) nightly, [superkeka/KytyPS5-bc250](https://github.com/superkeka/KytyPS5-bc250) Beta 11+). Engine only — you supply your own dump; **this guide links no game files, no game versions, and no download sources** (see scope note in [Console titles](07-game-benchmarks.md#console-titles-recompiled-pc-ports--switch-2-emulation-nov-2026)). Requires MastaG's CachyOS kernel on the MastaG builds; Bazzite works with a stock-module config (below).
+
+| Build / config | Result | Source |
+|----------------|--------|--------|
+| superkeka Beta 11 (2026-11-28) + CachyOS 7.3.6 + 16 threads + 32 GB NVMe swap + zram + 512 MB UMA + Helix FSR 4 Performance 1080p→4K + FG | ~30 base / ~60 with FG, some visual artefacts | (u/recho1235, 30/11/2026, reddit) |
+| superkeka Beta 11 on Bazzite (kernel 7.2.3-ogc3.1.fc44, stock amdgpu, 512 MiB UMA, 16 GiB swap, `ttm.pages_limit=3670016`) | boots and runs; long-term stability not claimed | (u/Majestic-Solution-56, 30/11/2026, reddit) |
+| MastaG nightly (Dec 2026) + CachyOS + MastaG kernel | "slowdowns fixed", native 1440p TAA, HLX DLSS auto-installed at first launch, DS controller-speaker fix | (u/Masta-G, 04/12/2026, reddit) |
+| MastaG build, 38 CU @ 2230 MHz + TAA/FSR | 60–90 FPS claimed (FG status unclear, proof requested in-thread) (unverified — single report) | (u/garretts228, 06/12/2026, reddit) |
+| Stock 6-core / 40 CU + CachyOS/Hyprland + FSR 3 FG | smooth 1080p campaign, ~40 FPS in Vice City centre, ~55 W wall, 50–60 °C — no 8-core unlock needed | (u/Cheap-Weather9038, 13/12/2026, reddit) |
+| Bazzite, Vice City | locked 60 with FG; settings combo fixed ~80% of stutters | (u/Inside_Pen_6753, 10/12/2026, reddit) |
+| Ultrawide 3440×1440 + DLSS | full playthrough, per-game patches (GTA VI needed none) | (u/OverkillLabs, 08/12/2026, reddit) |
+
+**Worth knowing:**
+- FSR 3.1 2× frame-gen toggle lives in the overlay: F10 → Upscaling → framegen enabled (u/HistoricalFinding37, 01/12/2026, reddit).
+- `KYTY_NATIVE_GPU_VA_DEFER=0` on the kernel/boot command line fixes an intro-cutscene crash (u/Unfortunatly-Admin, 02/12/2026, reddit).
+- A USB 3.0 SSD works, at roughly half the M.2 slot bandwidth — expect possible streaming issues with fast movement (u/evilmannn, u/thegamingbacklog, 02/12/2026, reddit).
+- Known issue (open): texture pop-in / blinking vegetation past the first mission (u/JPsousaFPV, 03/12/2026, reddit).
+- Comparison methodology (no repo published): record a 5-minute drive once, replay identical inputs (same start, time of day, car, traffic pushed away) in a sandbox save (u/Evaberer, 13/12/2026, reddit).
+- Trainer / mod-menu forks exist but are **not linked here** (cheat tooling with ban risk) — same reason game files are never linked.
+
 | **PSVR2 + SteamVR** | 40–55 FPS at 1520×1548/eye | Requires a DSC wiring patch for DCN 2.0.1 — see [08 → DSC](08-display-and-audio.md#dsc-display-stream-compression--4k120-and-pcvr-sep-2026) (u/Neat-Significance275, 29/10/2026, reddit) |
 
 ---
@@ -633,6 +656,10 @@ Oct–Nov 2026 brought a new compatibility class: **native-PC decompilation/reco
 | **Zelda: Ocarina of Time Remake** — via **Hookshot** native recompile | runs but ~25 FPS initially, GPU stuck near 1000 MHz until clocks are tuned; needs the dump | "Green Hat Kid" is a jokey euphemism for OoT here (u/Ordinary_Idea8964, u/icepatfork, 08/11/2026, reddit) |
 | **Zelda: Ocarina of Time Remake** — via **lichii-bc250** (lethevimlet fork, pkg `lichii-bc250`, `EDEN_NX2_FORCE_MESH_FALLBACK=1`) | **40 FPS base + 2× FG ≈ "80 FPS" HUD**, 1700 MHz GPU lock + custom launcher/CPU 3.8 GHz; FSR1+SMAA, 16× AF; shimmering remains; v21 "even faster" (title FPS is post-FG — base is 40) | (u/Sudowoodo-Official, 22–23/11/2026, reddit; _mastag OOT recipe 12/11/2026 — 32 GB swap + zswap, ~4 min post-intro stall) |
 
+| **Mario Kart World** — via **mkw-recomp** native recompile ([adriadam10/mkw-recomp](https://github.com/adriadam10/mkw-recomp)) | 50–60 FPS in 2-player (rarely 30), with SMU-safety patches + tuned env vars + PGO `-O2 -march=znver2` | hand to an LLM to implement; profiled over family play sessions (u/fragment_me, 01/12/2026, reddit) |
+| **Zelda: Ocarina of Time Remake** — via **Longshot v4** native recompile | 60 FPS most of the time, minor drops (Hyrule field, castle town); no FG, no upscaler; looks better than lichii-bc250 per one tester | (u/OddReflection2121, 07/12/2026, reddit) |
+| **Uncharted Collection** — via spacepepperoni Linux recomp (supermedo fork) | first game finished, no issues, ~50 FPS | (u/GamerTechDude, 10–11/12/2026, reddit) |
+
 > **Switch 2 emulation is still very rough.** **Eglantine** bills itself as "VERY experimental": Mario Kart World is "instant crash, not even compiling shaders" for some (u/Ordinary_Idea8964, 31/10/2026, reddit), others report ~30 FPS or "intro cinematic flawless, definitely unplayable" (u/GoodBoyShibe, 05/11/2026, reddit). One blunt take: for Switch 2 emulation today a Mac is the better target (u/OddReflection2121, 05/11/2026, reddit). (open question — moving fast.)
 
 > **Scope principle: emulators/recompilers are legal; the game content is not.** The entries above are emulator and recompilation *engines* that ship **no game data** and require your own legally-owned copy — those are legitimately linked. What this guide does **not** link, host, or give setup for is the protected **game IP** itself: no ROMs / ISOs / decrypted assets, and no asset-rehosting game ports (the community's Bloodborne port is the usual example — recorded for the compatibility file only, no involvement).
@@ -651,6 +678,15 @@ Oct–Nov 2026 brought a new compatibility class: **native-PC decompilation/reco
 | **Marvel Rivals** | more stutters + black-screen crashes than before (single report, open) | — | .captainwasabi, 13/11/2026 |
 | **Crimson Desert** | launch failure with the latest update (single report, open) | — | phmr22, 24/11/2026 |
 
+### New game data (Nov 25 – Dec 15 2026)
+
+| Game | Result | Config / notes | Source |
+|------|--------|----------------|--------|
+| **Star Citizen** | don't bother — very CPU-heavy, 20-min first loads, 8–10 min after | full 8c/40CU unlock tested | u/SuenoXIII, 30/11/2026, reddit |
+| **Neural rendering (DLSS5/AMD-NR ports)** | nothing works on RDNA2/BC-250 beyond upscaling + frame-gen | all such ports target newer archs; HelixSR/FSR4 forks cover only upscale/FG | u/david30121, 30/11/2026, reddit |
+| **Path of Exile 2** | weak report — "too CPU weak, even my 5600X3D struggles" (not BC-250-tested) | treat as not recommended (open question) | u/Kenavru, 10/12/2026, reddit |
+
+
 
 ## Games Mentioned in Community (Limited Data)
 
@@ -667,4 +703,4 @@ Games with verified community mentions but limited sample size — use with caut
 | Stardew Valley | Runs fine at 4K 60 FPS | |
 | Hollow Knight | 4K playable (lighter game) | |
 | Star Wars Battlefront II | 80-85 → 120-130 FPS after SMU governor + kernel patch (juancarlos24691, Aug 2025) | |
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**

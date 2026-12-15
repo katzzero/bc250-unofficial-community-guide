@@ -146,6 +146,15 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 
 ## What's New
 
+**December 2026 (Nov 25–Dec 15, Discord 98 channels + Reddit +251 posts):**
+- **GTA VI runs on the BC-250** — via KytyPS5-Native (MastaG nightly / superkeka Beta 11+): 1080p ~30 base / ~60 with FG, stock 6-core/40CU ~55 W build, 1440p native on MastaG builds; full per-build table in [07 → GTA VI](07-game-benchmarks.md#gta-vi-on-bc-250-via-kytyps5-native-dec-2026). Engine only, own dump required — no game files linked, ever.
+- **Kyty BC-250 forks:** [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) (+ [`bc250-emulators`](https://github.com/MastaG/bc250-emulators) pacman repo) — needs MastaG kernel; FSR 3.1 FG via F10, `KYTY_NATIVE_GPU_VA_DEFER=0` crash fix ([07](07-game-benchmarks.md)).
+- **Safe 7/8-core unlock:** [L33TDUDE/BC250-safe-core-unlock](https://github.com/L33TDUDE/BC250-safe-core-unlock) tests each extra core, keeps the good one(s) ([02](02-bios-and-firmware.md)).
+- **Nagi tester.39** — `bc250-stage.efi` per-module toggles, Secure Boot PCR 7 + EK status, uninstall quirk ([05](05-os-installation.md), [11](11-community-and-resources.md)).
+- **VCN: alive but locked** — silicon + PSP auth work; harvest/reset locks hold (BootROM checksum matches PS5; ps5-linux PR #44) ([02](02-bios-and-firmware.md)).
+- **More game data:** MKW recomp 50–60 FPS 2P, Longshot v4 OoT 60 FPS, Uncharted recomp ~50 FPS; Star Citizen a no-go ([07](07-game-benchmarks.md)).
+- **PSU/build notes:** Sony PS3 PSU works (12 V/32 A); Micro-Fit→XT30/XT60 mods; MST StarTech MST14DP122HD OOTB on Bazzite; Bazzite 45 wipes unlocks — re-apply after upgrade.
+
 **November 2026 (Nov 10–25, Discord 91 channels + Reddit +131 posts):**
 - **Sleep works now** — [superkeka/bc250-sleep](https://github.com/superkeka/bc250-sleep): **S3 ~10 W / S4 ~5 W**; SteamOS fully resumes into the running game, CachyOS wakes hardware-only, one Bazzite report of reboot loops; S3 wakes 6-core-only on 8-core unlocks (BIOS-level fix in progress by jwagnervaz: S3 6c + S4 8c via PEI restructure) ([10](10-troubleshooting.md), [02](02-bios-and-firmware.md)).
 - **Repo stack refresh (MastaG, 10–12/11):** **Mesa 26.2.6 stable / 26.3.0 building**, kernel **7.3.4 / 7.4-rc2 / BORE**; Proton build 420 runs **HLX FSR 4 natively in Vulkan**; **FreeFG 1.4.0** (native DLSS Preset K) + **HelixSR 3.3.0** refreshed (Preset K 3.2 ms, Full +2.5%, GoT 10-bit black screen fixed); **DirectMesh v1.4** current (v1.4.1 withdrawn); emulators `lichii` + new `lichii-bc250` fork; SteamOS toolkit v0.40.1 ([05](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25), [07](07-game-benchmarks.md)).
@@ -271,4 +280,4 @@ Maintained by **katzzero** from BC-250 Discord community data using a semi-autom
 
 *Unofficial — not endorsed by AMD or any community. Prices change often, verify before buying. [Changelog](changelog.md) · [Contribute](CONTRIBUTING.md) · [Discord](https://discord.gg/8eZfFWhczz)*
 
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**

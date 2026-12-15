@@ -409,6 +409,10 @@ sudo systemctl mask hhd   # Prevents re-enabling on updates
 
 ---
 
+## Gamescope Games Crash on Launch — BIOS UMA vs `bc250_memcfg` Conflict (Dec 2026)
+
+If game launches spike VRAM and crash under Gamescope while desktop mode is fine, check for a stale `bc250_memcfg` install: it overrides the UMA carve-out, so BIOS UMA-size changes silently do nothing. One reporter fixed repeated launch crashes by removing the forgotten `bc250_memcfg` (u/sujiru.k, 28/11/2026, reddit). Rule: use **either** the BIOS setting **or** `bc250memcfg`, never both — verify the effective carve-out before tuning further.
+
 ## Gamescope Artifacts / Visual Glitches
 
 **Symptoms:** Artifacts on GameScope windows and games; not visible in desktop mode. -- (i.am.brantastic, 13/05/2026; also safwyl, same thread)
@@ -706,6 +710,10 @@ Does not break VRAM or temperature readings. No MangoHud config changes needed.
 
 ---
 
+## Bazzite 45 Wipes GPU/CPU Unlocks (Dec 2026)
+
+Bazzite 45 resets GPU/CPU unlocks — after upgrading to 45, re-apply the 40 CU + 8-core unlocks; otherwise the upgrade itself is fine (u/mossyrocks1969, 10/12/2026, reddit). Keep a note of your unlock method before upgrading.
+
 ## Bazzite 45 Upgrade Cluster (Nov 2026)
 
 - **DKMS blocks the 45 upgrade:** systems with DKMS modules installed cannot update to Bazzite 45 (no solution yet — jaegermeister2011632 + nekirc, 10/11/2026, help-thread/DKMS-45) (open question).
@@ -868,4 +876,4 @@ glxinfo | grep "OpenGL renderer"
 - Always disable IOMMU in BIOS (source: boot.md, display.md, stability.md, quick-reference.md)
 - Always use passive DP-to-HDMI for audio (source: display.md)
 - Follow the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): CachyOS 7.3.x current (`0001` telemetry patch for 8-core), 6.19.x recommended stable, 6.18 LTS fallback — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10 (source: boot.md, display.md, performance.md, quick-reference.md)
-**Last verified: 2026-11-25**
+**Last verified: 2026-12-15**
