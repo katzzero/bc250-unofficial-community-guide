@@ -338,6 +338,4 @@ The BC-250 ships with 24 of 40 RDNA2 CUs active (16 harvested). These can be re-
 
 *Sources: elektricM radv.md (primary), Discord bc250-chat (hammercoral, __nightfox, xseol, _fanoush_, steinbeks, deathstalkerjr, adaptive__manipulator, birdetta, machinezer0, neoney), llama.cpp GitHub benchmark thread #10879, Ollama issue #15601, ROCm/TheRock SUPPORTED_GPUS.md, Phoronix coverage.*
 
-Last modified: 2026-09-03
-
 **Last verified: 2026-12-21**

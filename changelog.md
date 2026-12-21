@@ -1,3 +1,7 @@
+## December 21, 2026 — 12: drop stale "Last modified" metadata (12)
+
+- **12:** removed the stale `Last modified: 2026-09-03` line; the canonical `Last verified: 2026-12-21` footer remains.
+
 ## December 21, 2026 — 12: full step-by-step local AI server section (12)
 
 - **12:** replaced the short "Quick Start" with a 10-step walkthrough: engine decision table, board prep, model sizing, llama.cpp install, model download, run, GPU-offload check, optional systemd service, Ollama alternative, other routes (Moraine/QuarkStar/RPC) and a troubleshooting table. Existing commands, flags and the OOM/headless notes were kept verbatim.
