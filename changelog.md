@@ -1,3 +1,7 @@
+## December 21, 2026 — Update cadence moves to monthly (operational costs)
+
+- README and the wiki Home now state that the guide updates monthly from December 2026 onward due to operational costs. Exports stay incremental (cursor-based), so no messages are lost between cycles.
+
 ## December 21, 2026 — Dec 15-21 export cycle: VCN fuse map, Nagi tester.39v7-v9, Moraine v0.9, llama.cpp-bc250 (01,02,03,04,05,06,07,10,11,12,14,README)
 
 Discord 43 files (`--after 2026-12-14`; cursor 2026-12-15 → **2026-12-21**, fixed manually — exporter bug recurred); Reddit +23 posts / +342 comments (cursor 2026-12-17); `new/` organized and emptied. Extraction by targeted greps plus one local researcher pass over the big threads, each claim checked against its message header.

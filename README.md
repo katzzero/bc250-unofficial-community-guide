@@ -5,6 +5,8 @@
 > **Linux is the recommended target.** An open Windows 11 driver now exists ([D-Ogi/amdgpu-wddm](https://github.com/D-Ogi/amdgpu-wddm) / "Nagi" — desktop, D3D12 with RT, and Vulkan on the GPU) but it is experimental and test-signed (no anticheat games); still expect Linux for a smooth experience (see [11 — Community & Resources](11-community-and-resources.md)).
 >
 > [Discord](https://discord.gg/8eZfFWhczz) · [Wiki](https://github.com/katzzero/bc250-unofficial-community-guide/wiki) · [Changelog](changelog.md) · [Contribute](CONTRIBUTING.md)
+>
+> **Update cadence:** monthly from December 2026 onward, due to operational costs. The export cursor is incremental, so no messages are lost between cycles.
 
 ---
 
