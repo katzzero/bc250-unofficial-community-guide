@@ -30,6 +30,8 @@
 | **Apevia TFX-PFC500W** | 500W | Works | ~$60 | TFX form factor, 80mm fan, fixed cables. |
 | **Silverstone Flex ATX** | Various | Works | Varies | Well-regarded, various models. |
 
+**Dec 2026 note:** an FSP FlexGuru (~130 EUR) replaced a TF Skywind that caused random shutdowns; no problems under stress with 8 cores + 40 CU unlocked (@kentsfield, 15/12/2026).
+
 ### Problematic PSUs
 
 | Model | Issue |
@@ -67,6 +69,8 @@ Server PSUs offer excellent value but require a breakout board (~$10-20) and wir
 | AliExpress generic | ~$5-10 | Search `1005002523558890` |
 | KCORES CSPS-to-ATX | DIY | GitHub KCORES/KCORES-CSPS-to-ATX-Converter |
 | Amazon JMT Board | ~$15 | Amazon B0CTCLV6Y1 |
+
+**Dec 2026:** HP 720478-B21 (HPE 500W) units were sourced for ~30 EUR plus ~15 EUR in cables (@cont1nuity, 15/12/2026); Dell E750E-S0 units are cheap, easy to start and include PMBus monitoring (@lean.png, 15/12/2026).
 
 **Nov 2026 budget note:** the FSP500-30AS that used to go for ~$15 now trades at **$70–90**, so builders are falling back to used **HP 460 W server PSUs** (often <$15 shipped) + slot-matched breakout boards — "you can get some really good options for cheap this route" (u/Throwawayjae, 17/11/2026, reddit). Wiring seen in the wild: **18 AWG for both PCIe and Micro-Fit**, soldered directly to the PSU (Micro-Fit 12 V top, PCIe 12 V bottom — 3 of 4 on the bottom row; u/Ohgodwhatdididonow, 16/11/2026, reddit); one builder crimps his own harness "so I get the exact length I need while keeping costs down" (u/Ohgodwhatdididonow, 16/11/2026, reddit). Alternatives named in the same thread: **MONTECH Century II 550W** ATX 3.1 (quiet, microfits soldered to cut cables, Mouser 44769-0802 mating housing — u/cumminsrover, 17/11/2026, reddit), **Mean Well LRS-350-12** (~$20, "good budget option if you don't mind the limitations" — u/bitcraft, 16/11/2026, reddit), **FSP Dagger 500 W SFX** (~$59 fully modular, u/LeopardHalit, 16/11/2026, reddit). 8c/40CU at stock clocks is stable on an LOP-300-12; 3.8 GHz CPU black-screens under load on it — likely the PSU wall (u/Leeeeeeeem, 20/11/2026, reddit; disputed as silicon lottery by u/Step1Mark).
 
@@ -137,6 +141,8 @@ Any quality ATX PSU works when paired with PCIe 8-pin cable:
 | Undervolt tolerance | board stayed stable down to ~9 V at the board **under load**; boots and idles down to ~7.6 V — "VRMs just step down everything anyway" | (dan2wik, 03/10/2026, chat:15825-15829) |
 | VRM efficiency sweet spot | ~12.8–13.2 V input — reduces current through the 12V connector | (dan2wik, 03/10/2026, chat:15833) |
 | PCIe 8-pin connector thermal reality | rated 150 W; "safely push up to 200w without seeing much on the thermal camera. Above 250w, it starts to get unmistakably warm" | (dan2wik, 07/10/2026, chat:22558) [confirmed: @dan2wik, 07/10/2026] |
+| Single-connector load | up to 280 W can pass through the single PCIe connector because the whole board is powered from it; boards can pull over 300 W | (@dominic61, 18/12/2026, chat:4934) |
+| Operational voltage ceiling | board stays operational up to 14.8 V; above that the VRM over-voltage trip fires (so in principle it could run from a car's 12 V) | (@dan2wik, 18/12/2026, chat:5355) |
 | Melting risk is real | right-angle 8-pin connector melted after sustained near-300 W ("guess pushing almost 300W for a good while long did the trick" — hojnikb, 03/10/2026, chat:15760); another user found a right-angle 8-pin "won't boot it does not deliver enough power" (aaron6043, 28/09/2026, chat:6621); mitigations: micro-fit supplemental connectors ("don't wanna burn down my house just yet" — chokunplayz, 03/10/2026) or solder directly to the board (_wesk, 03/10/2026) | see [02 → PSU adapters] and the micro-fit thread in 11 |
 | Wall draw — gaming | typically 240–250 W (OC configs); "Furmark is a major outlier, full blast in gaming it's generally only around 250w" (_wesk, 03/10/2026, chat:15910) | |
 | Wall draw — worst case | "When I execute furmark it takes up to 350w (40CU @2000 + 8Cores @1800)" (alchemy07011976, 06/10/2026, chat:19768) | |
@@ -329,4 +335,4 @@ By punsh1734. Monitor per-rail VRM/PMIC voltage, current, power and temperature 
 
 *Sources: elektricM/amd-bc250-docs hardware/power.md (primary), FSP spec sheets (80+ Platinum verified), Mean Well official specs (LOP-400/500/600 datasheets), Discord community (nexgen3d, gennro, essdee4336, big_trov, dznuts, hecto_77113, capt.cat_13, astrocast, cyrixblack, fforduck, .strykur, wisserbasser, .dexik, _nk10, leafjerky, greatapo, pilimmm, victorhu, huzhekun, az4521, djanice1980, awalol, Thunkar, punsh1734, perubb, seb.gauge, hojnikb, pan_rijovich). Discord sources verified from export files Jan-Sep 2026.*
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**

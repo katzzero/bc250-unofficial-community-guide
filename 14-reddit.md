@@ -100,6 +100,10 @@ See also: [02 — BIOS & Firmware](02-bios-and-firmware.md), [04 — Cooling Gui
   - **New engine rows:** MKW native recomp 50–60 FPS 2P (u/fragment_me, 01/12/2026), Longshot v4 OoT 60 FPS no FG (u/OddReflection2121, 07/12/2026), Uncharted recomp ~50 FPS (u/GamerTechDude, 10/12/2026). Star Citizen a no-go; neural rendering (DLSS5/NR ports) doesn't work on RDNA2 beyond upscale/FG. See [07](07-game-benchmarks.md).
   - **Nagi tester.39 line + Secure Boot/EK status** (PCR 7 rejected, EK fix planned) and **VCN alive-but-locked** state — logged in [02](02-bios-and-firmware.md), [05](05-os-installation.md), [11](11-community-and-resources.md).
   - **PSU/build bits:** Sony PS3 fat PSU works (12 V/32 A); Micro-Fit→XT30/XT60 conversions; StarTech MST14DP122HD dual-HDMI hub works OOTB on Bazzite; Gamescope crashes from stale `bc250_memcfg` vs BIOS UMA.
+  - **Dec 15–17 cycle:**
+  - **PS5 firmware stack running natively on the BC-250:** "JoyStation5 13.60 FW (with Miami6 game) running natively on BC250 (8core 40cu) on FreeBSD 15.1" (u/Temporary_Handle_186, 16/12/2026, score 77). "Miami6" is the community codename used in the thread (quoted; this guide never expands it to an official title and links no game content).
+  - **SteamOS toolkit v1.16.0 for "Miami6":** rpf16rj's BC-250 SteamOS Real Toolkit automates it with a few menu options, including BC-250 game patches and HLX (FSR 4 / DLSS) through MastaG's Proton (u/rpf16rj, 17/12/2026).
+  - **Undervolt lottery:** 40 CU @2230 MHz at 960 mV with CPU 3.85 GHz at a -200 mV offset, stock heatsink with opened fins; GTA VI locks 30 FPS at ~2200 MHz (u/babooBurkhardt, 16/12/2026, score 86) — merged into [06](06-gpu-governor.md) and [07](07-game-benchmarks.md#gta-vi-on-bc-250-via-kytyps5-native-dec-2026).
 
 ## 4. Community tools & projects
 
@@ -161,4 +165,4 @@ If you hit one of these, you are not alone — each has a fix elsewhere in this 
 
 *Community roundup compiled from public r/BC250Gaming posts. Credits name the original Reddit users; always follow the linked threads for full context.*
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**

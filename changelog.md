@@ -1,3 +1,20 @@
+## December 21, 2026 — Dec 15-21 export cycle: VCN fuse map, Nagi tester.39v7-v9, Moraine v0.9, llama.cpp-bc250 (01,02,03,04,05,06,07,10,11,12,14,README)
+
+Discord 43 files (`--after 2026-12-14`; cursor 2026-12-15 → **2026-12-21**, fixed manually — exporter bug recurred); Reddit +23 posts / +342 comments (cursor 2026-12-17); `new/` organized and emptied. Extraction by targeted greps plus one local researcher pass over the big threads, each claim checked against its message header.
+
+- **02:** VCN Dec 15-21 progress — the fuse map was read and the VCN fuses are not blown (@shalasere, 16/12/2026); UVD row mapping corrected (`0x5d928` is RSMU block `0x23`; UVD uses SMS `0x5db24` + PUB `0x5d924`, reads `0x7`), P3/P5 are effectively identical for VCN, and JPEG over Host BAR5 needs PSP writes `0x0900c920`/`0x0900c930` (@momoisdog, 16-17/12/2026).
+- **04:** PTM7950 break-in guidance extended to about a dozen heat/pressure cycles before temps drop (@essdee4338, 16/12/2026).
+- **05:** Windows section as-of date updated; Nagi installer gotchas (Secure Boot → `-SkipEfiStage`; `nagi-winpe` wipes the target disk) and the tester.39v7 → v8 → 39v9 line, default 2000 MHz ceiling with 2100/2200/2300 steps, over-current lock, EFI scope/dual-boot, PCR7 fix, HLK/WHQL status (@dogi013495, @jwagnervaz., @glonf, 14-21/12/2026).
+- **06:** in-SMU governor status (ABI needed before release testing, invasive BIOS, upcoming version works with stock SteamOS) (@rescuemei, 17 & 20/12/2026); Dec field voltage/clock points (2230 @960 mV outlier, RT crash mitigation, 2200 needs CPU 3.8, 40cu@2000 ≈ 36cu@2200) (@vvaaron, @firas64, @hunty_7543, @big_trov, u/babooBurkhardt, 14-18/12/2026).
+- **07:** GTA VI row for 40 CU @2230 MHz / 960 mV, locked 30 FPS at ~2200 MHz (u/babooBurkhardt, 16/12/2026, reddit).
+- **11:** Nagi build line extended; new repo rows `ffoSilva/bc-awake`, `hojnikb/llama.cpp-bc250`, `hojnikb/llama.cpp-bc250-nemochonk`, `Trecto34/bcq-quant`.
+- **12:** Moraine v0.9 (switch to llama.cpp-bc250, untested A/B updates), BCQ quant format, NemoChonk and QuarkStar/Muse Glimmer notes (@hojnikb, @l_zerocool_l, @magarcan, 17-20/12/2026).
+- **01:** A68H chipset is PCIe 2.0-era and was discontinued in 2015; lane budget 2 to M.2 + 1 to Ethernet + 1 unused (@essdee4338, 15/12/2026).
+- **03:** Dec PSU notes (FSP FlexGuru ~130 EUR; HP 720478-B21 500W ~30 EUR + cables; Dell E750E-S0 with PMBus), up to 280 W on the single PCIe connector and the 14.8 V operational ceiling (@kentsfield, @cont1nuity, @lean.png, @dominic61, @dan2wik, 15-18/12/2026).
+- **10:** new entry for games failing to launch after a CachyOS update (`libdisplay-info.so.3` vs `.so.4`) (@salah76., 20/12/2026).
+- **14:** Dec 15-17 roundup (JoyStation5/FreeBSD with "Miami6", SteamOS toolkit v1.16.0, undervolt lottery).
+- **README:** GTA VI line now carries the "Miami6" codename.
+
 ## December 21, 2026 — 11: link the Aurora PyroWave clients (Koloses)
 
 - **11:** added `Koloses/aurora-qt` and `Koloses/aurora-android` (Moonlight client forks with PyroWave decoding, paired with the already-listed Solarflare). Found by comparing the downloaded `export/repos` inventory against the doc 11 links.

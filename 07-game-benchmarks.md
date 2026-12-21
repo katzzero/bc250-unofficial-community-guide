@@ -399,7 +399,7 @@ Runs on CachyOS with Proton Experimental, 40 CU, lower settings (biohazardv2.0).
 | **KytyPS5-native (PS5)** — Gran Turismo 7 | 40–60 FPS | "there is still some freeze in GT and lags on Astro Bot when shaders are compiling, but it is very playable" (u/icepatfork, 28/10/2026, reddit); a "KytyPS5-Native" release landing ~60 FPS was announced 29/10/2026 (u/Several-System1535, reddit) |
 ### GTA VI on BC-250 via KytyPS5-Native (Dec 2026)
 
-The biggest community event of this window: GTA VI runs on the BC-250 through **KytyPS5-Native** (BC-250 builds: [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) nightly, [superkeka/KytyPS5-bc250](https://github.com/superkeka/KytyPS5-bc250) Beta 11+). Engine only — you supply your own dump; **this guide links no game files, no game versions, and no download sources** (see scope note in [Console titles](07-game-benchmarks.md#console-titles-recompiled-pc-ports--switch-2-emulation-nov-2026)). Requires MastaG's CachyOS kernel on the MastaG builds; Bazzite works with a stock-module config (below).
+The biggest community event of this window: GTA VI runs on the BC-250 through **KytyPS5-Native** (BC-250 builds: [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) nightly, [superkeka/KytyPS5-bc250](https://github.com/superkeka/KytyPS5-bc250) Beta 11+). In several threads the game is referred to as **"Miami6"** (quoted community codename). Engine only — you supply your own dump; **this guide links no game files, no game versions, and no download sources** (see scope note in [Console titles](07-game-benchmarks.md#console-titles-recompiled-pc-ports--switch-2-emulation-nov-2026)). Requires MastaG's CachyOS kernel on the MastaG builds; Bazzite works with a stock-module config (below).
 
 | Build / config | Result | Source |
 |----------------|--------|--------|
@@ -410,6 +410,7 @@ The biggest community event of this window: GTA VI runs on the BC-250 through **
 | Stock 6-core / 40 CU + CachyOS/Hyprland + FSR 3 FG | smooth 1080p campaign, ~40 FPS in Vice City centre, ~55 W wall, 50–60 °C — no 8-core unlock needed | (u/Cheap-Weather9038, 13/12/2026, reddit) |
 | Bazzite, Vice City | locked 60 with FG; settings combo fixed ~80% of stutters | (u/Inside_Pen_6753, 10/12/2026, reddit) |
 | Ultrawide 3440×1440 + DLSS | full playthrough, per-game patches (GTA VI needed none) | (u/OverkillLabs, 08/12/2026, reddit) |
+| 40 CU @ 2230 MHz, 960 mV; CPU 3.85 GHz (-200 mV) | locked 30 FPS (PS5-like) at ~2200 MHz; dips below 2150 | (u/babooBurkhardt, 16/12/2026, reddit) |
 
 **Worth knowing:**
 - FSR 3.1 2× frame-gen toggle lives in the overlay: F10 → Upscaling → framegen enabled (u/HistoricalFinding37, 01/12/2026, reddit).

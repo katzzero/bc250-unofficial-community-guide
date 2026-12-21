@@ -91,7 +91,7 @@ A GPU governor saves 20-30W at idle alone. See [06-GPU Governor](06-gpu-governor
 1. **IOMMU is broken** -- always disable in BIOS or face display failures
 2. **VCN not functional** -- VCN 2.0.3 is present in IP discovery and NOT fused off, but physically power-gated; the driver skips its registration and touching the block hard-locks the board. Active research (Aug 2026) diagnosed the missing power-on mechanism — see [10 — Troubleshooting](10-troubleshooting.md). Not functional for end users yet.
 3. **PCIe 2.0 x2 only** -- SSD limited to ~1 GB/s (don't overspend on NVMe)
-4. **A68H southbridge** (discovered by pops1cl) -- low-end chipset; Ethernet and USB 2.0 run through it, not the GPU (GPU is direct to APU)
+4. **A68H southbridge** (discovered by pops1cl) -- low-end chipset; Ethernet and USB 2.0 run through it, not the GPU (GPU is direct to APU). It is PCIe 2.0-era and was discontinued in 2015; its lanes go 2 to the M.2 slot, 1 to Ethernet and 1 unused (@essdee4338, 15/12/2026).
 5. **GDDR6 runs hot** -- backplate VRAM has no temperature sensor; ensure case airflow and backplate cooling with a fan on the rear of the board (essdee4336, thecoolmagnet) [confirmed: @tominkz2137, 12/01/2026]
 6. **No INT8 support** -- PS5 APU lacks INT8 instructions required for FSR4; BC-250 will never support FSR4 (gennro, fforduck, May 2026)
 7. **Expandable to 40 CUs** -- 16 harvested CUs unlockable via `bc250-cu-live-manager` (UMR-based, no kernel patch, works on stock kernel) or kernel patch ([duggasco/bc250-40cu-unlock](https://github.com/duggasco/bc250-40cu-unlock)). See [02-BIOS & Firmware](02-bios-and-firmware.md) for full procedures.

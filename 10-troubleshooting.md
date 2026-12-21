@@ -413,6 +413,14 @@ sudo systemctl mask hhd   # Prevents re-enabling on updates
 
 If game launches spike VRAM and crash under Gamescope while desktop mode is fine, check for a stale `bc250_memcfg` install: it overrides the UMA carve-out, so BIOS UMA-size changes silently do nothing. One reporter fixed repeated launch crashes by removing the forgotten `bc250_memcfg` (u/sujiru.k, 28/11/2026, reddit). Rule: use **either** the BIOS setting **or** `bc250memcfg`, never both — verify the effective carve-out before tuning further.
 
+## Games Fail to Launch After a CachyOS Update — `libdisplay-info.so.3` vs `.so.4` (Dec 2026)
+
+**Symptom:** games stop launching right after a system update. The driver still links `libdisplay-info.so.3` while the updated package now ships `libdisplay-info.so.4`.
+
+**Report:** "looks like driver links to libdisplay-info.so.3 while the recent cachyos update updated that package to libdisplay-info.so.4" (@salah76., 20/12/2026, chat:8161).
+
+**Workaround:** reinstall the driver build that matches the installed `libdisplay-info` (or hold the old package) until the driver is rebuilt. Do not keep both library versions mixed in the loader path.
+
 ## Gamescope Artifacts / Visual Glitches
 
 **Symptoms:** Artifacts on GameScope windows and games; not visible in desktop mode. -- (i.am.brantastic, 13/05/2026; also safwyl, same thread)
@@ -876,4 +884,4 @@ glxinfo | grep "OpenGL renderer"
 - Always disable IOMMU in BIOS (source: boot.md, display.md, stability.md, quick-reference.md)
 - Always use passive DP-to-HDMI for audio (source: display.md)
 - Follow the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): CachyOS 7.3.x current (`0001` telemetry patch for 8-core), 6.19.x recommended stable, 6.18 LTS fallback — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10 (source: boot.md, display.md, performance.md, quick-reference.md)
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**

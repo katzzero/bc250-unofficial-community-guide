@@ -147,7 +147,7 @@ Full benchmark suite: [07 — Game Benchmarks](07-game-benchmarks.md) (60+ commu
 ## What's New
 
 **December 2026 (Nov 25–Dec 15, Discord 98 channels + Reddit +251 posts):**
-- **GTA VI runs on the BC-250** — via KytyPS5-Native (MastaG nightly / superkeka Beta 11+): 1080p ~30 base / ~60 with FG, stock 6-core/40CU ~55 W build, 1440p native on MastaG builds; full per-build table in [07 → GTA VI](07-game-benchmarks.md#gta-vi-on-bc-250-via-kytyps5-native-dec-2026). Engine only, own dump required — no game files linked, ever.
+- **GTA VI ("Miami6" in community threads) runs on the BC-250** — via KytyPS5-Native (MastaG nightly / superkeka Beta 11+): 1080p ~30 base / ~60 with FG, stock 6-core/40CU ~55 W build, 1440p native on MastaG builds; full per-build table in [07 → GTA VI](07-game-benchmarks.md#gta-vi-on-bc-250-via-kytyps5-native-dec-2026). Engine only, own dump required — no game files linked, ever.
 - **Kyty BC-250 forks:** [MastaG/KytyPS5-Native](https://github.com/MastaG/KytyPS5-Native) (+ [`bc250-emulators`](https://github.com/MastaG/bc250-emulators) pacman repo) — needs MastaG kernel; FSR 3.1 FG via F10, `KYTY_NATIVE_GPU_VA_DEFER=0` crash fix ([07](07-game-benchmarks.md)).
 - **Safe 7/8-core unlock:** [L33TDUDE/BC250-safe-core-unlock](https://github.com/L33TDUDE/BC250-safe-core-unlock) tests each extra core, keeps the good one(s) ([02](02-bios-and-firmware.md)).
 - **Nagi tester.39** — `bc250-stage.efi` per-module toggles, Secure Boot PCR 7 + EK status, uninstall quirk ([05](05-os-installation.md), [11](11-community-and-resources.md)).
@@ -281,4 +281,4 @@ Maintained by **katzzero** from BC-250 Discord community data using a semi-autom
 
 *Unofficial — not endorsed by AMD or any community. Prices change often, verify before buying. [Changelog](changelog.md) · [Contribute](CONTRIBUTING.md) · [Discord](https://discord.gg/8eZfFWhczz)*
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**

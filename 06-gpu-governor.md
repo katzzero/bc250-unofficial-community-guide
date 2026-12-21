@@ -14,7 +14,7 @@
 | **cyan-skillfish-governor-tt** | Multi-step | Yes (pre-included in Bazzite) | Good alternative | Thermal throttling aware |
 | **oberon-governor** | Two-state | Yes | Legacy / No longer recommended | Simple but limited to 1000/2000 MHz |
 
-> **Watch this space:** an **in-SMU (firmware) GPU governor** — no userland daemon, standard amdgpu sysfs — is functional in development builds as of 04/10/2026 and is planned for the next community BIOS bundle. See 02 → Research: "SMU Governor — Injectable DXE Driver". Until that ships, `cyan-skillfish-governor-smu` remains the recommendation.
+> **Watch this space:** an **in-SMU (firmware) GPU governor** — no userland daemon, standard amdgpu sysfs — is functional in development builds as of 04/10/2026 and is planned for the next community BIOS bundle. See 02 → Research: "SMU Governor — Injectable DXE Driver". Until that ships, `cyan-skillfish-governor-smu` remains the recommendation. **Dec 2026:** rescuemei is still building it and needs an ABI for communicating with the governor and other code inside the SMU before release testing (@rescuemei, 17/12/2026); his in-progress BIOS writes much more aggressively into the SMU, so it gets thorough testing first, via a networked UEFI environment that deploys DXE drivers and edits NVRAM without flashing a ROM (@rescuemei, 17/12/2026). The upcoming BIOS version is reported to work with stock SteamOS (@rescuemei, 20/12/2026).
 
 ---
 
@@ -316,6 +316,14 @@ Note: perfprofileindex works on BIOS v3 but NOT on BIOS v5. This is an advanced 
 - Silicon lottery varies: one user needed 2000@960, another needed 2000@1060 (paul_lionking).
 - At ~2200 MHz at 40 CU, a secondary power limit is tripped by high voltage — raising voltage above a certain point causes hard lock (big_trov).
 
+**Dec 2026 field points:**
+- 40 CU @2230 MHz stable at only 960 mV, with CPU 3.85 GHz at a -200 mV offset, on a stock heatsink with opened fins (u/babooBurkhardt, 16/12/2026, reddit) — an outlier vs the 1060 mV table row above; silicon lottery.
+- 40 CU @2100 MHz / 940 mV stable but throttles to 1900 MHz at 85 °C in FurMark with a Thermalright AXP-67 and fans maxed (@firas64, 14/12/2026).
+- Ray-tracing workloads crashed the whole board at low clocks until 980 mV at 1850 MHz (@hunty_7543, 14/12/2026).
+- One board needs the CPU dropped to 3.8 GHz to hold 2200 MHz GPU (@vvaaron, 14/12/2026).
+- For benchmark scores, 40 CU @2000 MHz scores similarly to 36 CU @2200 MHz (@big_trov, 14/12/2026).
+- CPU 4.35 GHz at 1300 mV was reported (@momoisdog, 18/12/2026) but called "basically insane" with a risk of toasting the APU; 1100 mV was considered reasonable (@essdee4338, 18/12/2026).
+
 **Voltage floor and startup-clock caveat (Sep–Oct 2026):**
 - Never set the **minimum voltage below 700 mV**: "Just dont change min voltage lower than 700" — below it the board crashes at startup instead of falling back (froginasock., 25/09/2026) [confirmed: @froginasock., 25/09/2026]. Minimum *clock* can go to 500 MHz on most boards (older default config) — "it will use the clocks at startup unlike higher values - but reduces idle temps/noise a lot" (froginasock., 25/09/2026). One board was green-screening at idle until its 350 MHz floor was raised to 760 mV (dominic61, 04/10/2026); another user could not stabilize 500 MHz @ 700 mV and left the floor at 700 MHz (yrouel86, 06/10/2026) — the low end is board-dependent.
 - A commonly reported 40 CU pairing: 500 MHz @ 700 mV floor → 2000 MHz @ 950 mV ceiling (yrouel86, 06/10/2026); low-stable reported elsewhere as 500 @ 700 (vvaaron, 06/10/2026). Voltage steps are **6.25 mV granularity** — values are indexed, not raw mV (dan2wik, 07/10/2026).
@@ -554,4 +562,4 @@ interval_ms = 100  # Increase from 50
 ---
 
 **Source of truth:** elektricM docs/system/governor.md, docs/system/power.md, docs/bios/overclocking.md
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**
