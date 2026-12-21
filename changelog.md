@@ -1,3 +1,7 @@
+## December 21, 2026 — 11: link the Aurora PyroWave clients (Koloses)
+
+- **11:** added `Koloses/aurora-qt` and `Koloses/aurora-android` (Moonlight client forks with PyroWave decoding, paired with the already-listed Solarflare). Found by comparing the downloaded `export/repos` inventory against the doc 11 links.
+
 ## December 21, 2026 — Community game data merged from full-export coverage pass (07)
 
 Coverage pass over the exports: 126 benchmark threads + Steam catalog cross-check (`ai/work/COVERAGE-2026-12-21.md`, `ai/work/GAME_SCAN-2026-12-21.md`). 32 tested games that had no entry were merged into 07 "Games Mentioned in Community (Limited Data)" with named credits, and the table was re-sorted alphabetically.

@@ -150,6 +150,8 @@ Grouped by purpose (one entry per repo). Alphabetical within each group.
 | [bangstk/Vulkan_NullVRS](https://github.com/bangstk/Vulkan_NullVRS) | Vulkan layer that nullifies VRS commands — fixes 640x480 rendering |
 | [djanice1980/DS5_Bridge](https://github.com/djanice1980/DS5_Bridge) | DS5 Bridge Linux/CachyOS port — PipeWire audio, audio-driven haptics, uinput chord injection |
 | [dyllan500/bazzite-amd-hdmi-kde](https://github.com/dyllan500/bazzite-amd-hdmi-kde) | VRR fixes for Bazzite KDE |
+| [Koloses/aurora-android](https://github.com/Koloses/aurora-android) | Moonlight Android client fork with PyroWave decoding (pairs with Solarflare) |
+| [Koloses/aurora-qt](https://github.com/Koloses/aurora-qt) | Moonlight PC client fork with PyroWave decoding (pairs with Solarflare) |
 | [Koloses/Solarflare](https://github.com/Koloses/Solarflare) | Moonlight/Sunshine fork with Pyrowave for BC-250 |
 | [loddio/bc250-pico-power-bridge](https://github.com/loddio/bc250-pico-power-bridge) | "Press PS on the DualSense and the PSU turns on, then the BC-250 boots / Shut down from Bazzite/SteamOS and the PSU goes back to standby on its own" — Raspberry Pi Pico 2 W console-style power bridge, printed STLs + manual, MIT (loddio, 09/10/2026) [confirmed: @loddio, 09/10/2026] |
 | [peterdk31/bc250_ws2812b_controller](https://github.com/peterdk31/bc250_ws2812b_controller) | WS2812B LED controller for BC-250 |
@@ -387,4 +389,4 @@ Found a solution to a problem? Help others by adding it to the documentation.
 
 *This revised documentation was compiled from the original resume files, 9,716 Discord messages (elektricM docs), the elektricM/amd-bc250-docs repository (commit/star counts not re-verified this cycle), and verified against current internet sources (March 2026). All errors from the original documents have been corrected.*
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**
