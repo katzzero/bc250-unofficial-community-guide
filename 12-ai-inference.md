@@ -39,9 +39,21 @@ Stable Diffusion via ComfyUI with **PyTorch ROCm native backend** is now possibl
 
 ---
 
-## Quick Start: llama.cpp + Vulkan (Recommended)
+## Step-by-step: build a local AI server (Dec 2026)
 
-### BIOS and Kernel Configuration
+### 0. What do you want to do?
+
+| Goal | Engine | Why |
+|------|--------|-----|
+| Chat / coding assistant | llama.cpp (Vulkan) | Reliable, fast, built-in web UI |
+| Fastest tokens per second | QuarkStar (q36) | Native C/Vulkan; MTP speedups cited below |
+| Minimal OS for max context | Moraine | Stripped OS frees ~1.5-2 GB of VRAM |
+| Image generation | stablediffusion.cpp (Vulkan) | See [Stable Diffusion](#stable-diffusion) |
+| Bigger models / multi-board | llama.cpp RPC | Scales capacity over Ethernet, not per-token speed |
+
+Performance claims are cited in the sections below.
+
+### 1. Prepare the board
 
 Set VRAM to **512MB dynamic** in BIOS. The rest is allocated dynamically via GTT:
 
@@ -50,7 +62,19 @@ Set VRAM to **512MB dynamic** in BIOS. The rest is allocated dynamically via GTT
 amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
-### Install llama.cpp
+The GPU governor should be installed and running (see [06](06-gpu-governor.md)) -- never below 700 mV.
+
+Optional headless mode (saves ~600 MB vs the GUI):
+
+```bash
+sudo systemctl set-default multi-user.target
+```
+
+### 2. Pick a model that fits
+
+See [Model Compatibility](#model-compatibility-single-board-16-gb) below. Rule of thumb: **model file + KV cache must stay under ~14 GB**. Quantized KV cache (`-ctk q4_0 -ctv q4_0`) buys context at a small quality cost. Download GGUF files from Hugging Face.
+
+### 3. Install llama.cpp
 
 ```bash
 # Create directory and download pre-built Vulkan binary
@@ -59,31 +83,79 @@ wget https://github.com/ggerganov/llama.cpp/releases/download/b7150/llama-b7150-
 7z e llama-b7150-bin-ubuntu-vulkan-x64.zip && rm llama-b7150-bin-ubuntu-vulkan-x64.zip
 ```
 
-### Run the Server
+### 4. Download the model
 
 ```bash
-./llama-server -m /path/to/model.gguf -c 40960 -ngl 999 -fa -ctk q4_0 -ctv q4_0 --jinja --host 0.0.0.0 --port 8080
+pip install -U huggingface_hub
+huggingface-cli download <repo> --include '*Q4_K_M.gguf' --local-dir ~/models
 ```
+
+### 5. Run the server
+
+```bash
+./llama-server -m ~/models/<model>.gguf -c 40960 -ngl 999 -fa \
+  -ctk q4_0 -ctv q4_0 --jinja --host 0.0.0.0 --port 8080
+```
+
+Open `http://<board-ip>:8080` in a browser -- llama-server ships a web UI.
 
 Key flags:
 - `-ngl 999` -- offload ALL layers to GPU (critical for performance)
 - `-fa` -- Flash Attention (requires Mesa 25.1+ with Wave32 support)
 - `-ctk q4_0 -ctv q4_0` -- KV cache quantization
 - `--jinja` -- use chat template from model file
+- `-c <tokens>` -- context size; lower it first if you hit OOM
 
-### Avoid OOM Crashes
-
-The `-cram` flag prevents OOM by limiting context RAM allocation. Without it, llama.cpp defaults to 8 GB system RAM assumption which will cause OOM on the BC-250 (Discord community).
+**Avoid OOM crashes:** the `-cram` flag prevents OOM by limiting context RAM allocation. Without it, llama.cpp defaults to 8 GB system RAM assumption which will cause OOM on the BC-250 (Discord community).
 
 ```bash
 export GGML_VK_FORCE_MAX_ALLOCATION_SIZE=2000000000  # 2 GB chunks
 ```
 
-### Headless Mode (Maximum RAM)
+### 6. Confirm it is really using the GPU
+
+- Startup log should say `offloaded N/N layers to GPU`.
+- `curl -s http://localhost:8080/health`
+- Very low tok/s → check `-ngl 999` and that the governor is running.
+
+### 7. Run it as a service (optional)
+
+```ini
+# ~/.config/systemd/user/llama-server.service
+[Unit]
+Description=llama.cpp server
+After=network-online.target
+
+[Service]
+ExecStart=%h/llama/llama-server -m %h/models/model.gguf -c 40960 -ngl 999 -fa -ctk q4_0 -ctv q4_0 --jinja --host 0.0.0.0 --port 8080
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
 
 ```bash
-sudo systemctl set-default multi-user.target   # saves ~600 MB vs GUI
+systemctl --user enable --now llama-server
 ```
+
+### 8. Simpler alternative: Ollama
+
+Install from the official download page, then `ollama run <model>`. It works, but it vendors an older llama.cpp and is slower than standalone llama.cpp on Vulkan (see [Ollama Notes](#ollama-notes)).
+
+### 9. Other routes
+
+- **Moraine** (v0.9) -- trimmed Alpine inference OS with llama.cpp-bc250 bundled.
+- **QuarkStar** (q36) -- native engine for Qwen3.8-27B and Qwen3.6-35B.
+- **Multi-board** -- llama.cpp RPC; capacity scales, per-token speed does not.
+
+### 10. If something goes wrong
+
+| Symptom | Check |
+|---|---|
+| OOM / crash on load | Lower `-c`, use KV quant, set `GGML_VK_FORCE_MAX_ALLOCATION_SIZE` |
+| Very low tok/s | `-ngl 999`, governor running, not a static 8 GB VRAM split |
+| Board crashes under load | PSU/connector, governor voltage, temps |
+| Black screen / hung GPU | See [10 -- Troubleshooting](10-troubleshooting.md) |
 
 ---
 
