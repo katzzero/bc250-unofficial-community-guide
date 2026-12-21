@@ -691,17 +691,49 @@ Oct–Nov 2026 brought a new compatibility class: **native-PC decompilation/reco
 
 ## Games Mentioned in Community (Limited Data)
 
-Games with verified community mentions but limited sample size — use with caution. Sources cross-checked against export scans (2025-11 to 2026-08). Games with fuller data live in the sections above; each game appears exactly once in this file.
+Games with verified community mentions but limited sample size — use with caution. Sources cross-checked against export scans (2025-11 to 2026-12). Games with fuller data live in the sections above; each game appears exactly once in this file.
 
 | Game | Report | Notes |
 |------|--------|-------|
-| Lies of P | 90 FPS @ 1440p on high | |
-| RoboCop: Rogue City | Picked up FPS after tweaks | |
-| Overwatch | Drops to ~30 FPS on low with heavy effects | |
+| Alice: Madness Returns | 30 FPS locked | (@gadgetgeek., 19/12/2025) |
+| Assetto Corsa Rally | 50–60 FPS, mostly 60 | (@chiribayashepherd, 15/05/2026) |
+| BallisticNG | ~600 FPS | (@nexgen3d, 26/11/2025) |
+| Call of Duty: Advanced Warfare | 200 FPS @ 1200p, MSAA off, textures medium | (@nexgen3d, 27/11/2025) |
+| Call of Duty: Ghosts | 250+ FPS @ 1200p after light texture tweaks | (@nexgen3d, 27/11/2025) |
+| Call of Duty: WWII | 90+ FPS @ 1200p normal-high; 140 FPS but ~10 GB VRAM | (@nexgen3d; @sniff66, 26/11/2025) |
+| Deus Ex: Mankind Divided | Runs well; disable MSAA | (@nexgen3d, 10/12/2025) |
+| Dying Light 2 | 45–80 FPS without upscaler @1080p High; DX12+RT Medium 1200p avg ~85 | (@whomstdv; @nexgen3d, 26/11/2025) |
+| Ender Magnolia: Bloom in the Mist | 300+ FPS; capping at 180 dropped temps into the 50s °C | (@zerosumpr, 25/12/2025) |
+| Football Life 2026 | 1440p High locked 60; ~150 uncapped | (@steffman_, 07/01/2026) |
 | Forza Horizon 4 | Suspected memory leak; VRAM never frees | |
-| Resident Evil series incl. Requiem | 60 FPS no problems | "Every Resi game inc Requiem is 60fps no probs" [confirmed: @dbkretro, 18/08/2026] |
-| Resident Evil 7 | Runs very well, everything high, ~64C | |
-| Stardew Valley | Runs fine at 4K 60 FPS | |
+| Gothic 1 Remake | 26 sessions / 15.7 h: 45–60 FPS 62% of the time, 30–45 FPS 31%; ~45–50 FPS at 1440p Medium upscaled; CPU-bound, stays cool | (@mechmen., 24/11/2026) |
+| Halo Infinite | 80+ FPS @ 1200p Medium; high textures can stutter from RAM use | (@nexgen3d, 27/11/2025) |
 | Hollow Knight | 4K playable (lighter game) | |
+| Kingdom Hearts 1.5 + 2.5 | Cutscene skipping/pausing + audio desync that only happens on BC-250 | (@nataliezaki, 20/09/2026) |
+| Lies of P | 90 FPS @ 1440p on high | |
+| Limbus Company | Capped at 60 FPS, runs extremely well at high textures/render | (@chris0chris0chris, 08/02/2026) |
+| Mafia: Definitive Edition | 55–70 FPS @1500 MHz, 65–80 @2000 MHz; 70–100 Medium; locked 60 @1080p High, 57–58 @1440p High | (@sho.ta, 11/12/2025; @nexgen3d, 14/12/2025; @steffman_, 06–07/01/2026) |
+| Mass Effect: Andromeda | Average 60–70 FPS | (@nydendard, 13/12/2025) |
+| Marvel's Guardians of the Galaxy (EGS) | High FSR Quality ~70 FPS then RAM maxed and froze; Medium FSR Balanced avg 77 with drops to 2 FPS | (@fbi_has_joined_the_chat, 15–16/12/2025) |
+| Metro Exodus | 60+ FPS with occasional dips | (@msknife, 12/12/2025) |
+| Minecraft Bedrock | 50–55 FPS at minimum settings | (@1molusco, 08/01/2026) |
+| Minecraft 1.21.10 (MultiMC) | 500+ FPS on Vulkan Optimized, 12 chunks | (@stevounit, 31/12/2025) |
+| No Man's Sky | Solid 80 FPS @ 1200p max settings | (@nexgen3d, 27/11/2025) |
+| Overwatch | Drops to ~30 FPS on low with heavy effects | |
+| REANIMAL (1440p) | FSR Quality +10 FPS, Balanced +20 FPS | (@ossini, 20/03/2026) |
+| Resident Evil 7 | Runs very well, everything high, ~64C | |
+| Resident Evil series incl. Requiem | 60 FPS no problems | "Every Resi game inc Requiem is 60fps no probs" [confirmed: @dbkretro, 18/08/2026] |
+| RoboCop: Rogue City | Picked up FPS after tweaks | |
+| RPCS3 – Ratchet & Clank: A Crack in Time | Avg 55 FPS, shader-compile stutter, playable | (@whomstdv, 26/11/2025) |
+| Shadows of Doubt | 30–50 FPS @1080p with all settings except motion blur | (@msknife, 11/12/2025) |
+| Silent Hill 2 | 54–65 FPS; another report barely 30 FPS | (@tomioka.en.tanguitas, 09/01/2026; @steinbeks, 18/01/2026) |
+| Skyrim: Special Edition | Launch option needed or it treats the board as a Steam Deck (low graphics preset) | (@nexgen3d, 10/12/2025) |
+| Stardew Valley | Runs fine at 4K 60 FPS | |
 | Star Wars Battlefront II | 80-85 → 120-130 FPS after SMU governor + kernel patch (juancarlos24691, Aug 2025) | |
+| Tales of Arise | Smooth 60 FPS @1080p max; ~45 at 4K | (@jpvgaster, 14/12/2025) |
+| The Division 2 | 1440p Medium: avg 88 FPS DX11 / 81 FPS DX12 | (@seb.gauge, 13/05/2026) |
+| The Legend of Zelda: Wind Waker HD | Perfect 30 FPS lock | (@gadgetgeek., 19/12/2025) |
+| Total War: Three Kingdoms | Fine at a solid 40 FPS | (@og_strategyking, 17/01/2026) |
+| War Thunder | Locked 20 FPS, same as before | (@pawel1068, 21/04/2026) |
+| World of Tanks | 80–100 FPS; 110–120 avg on medium-high | (@graytl, 13/05/2026) |
 **Last verified: 2026-12-21**

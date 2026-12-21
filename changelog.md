@@ -1,3 +1,10 @@
+## December 21, 2026 — Community game data merged from full-export coverage pass (07)
+
+Coverage pass over the exports: 126 benchmark threads + Steam catalog cross-check (`ai/work/COVERAGE-2026-12-21.md`, `ai/work/GAME_SCAN-2026-12-21.md`). 32 tested games that had no entry were merged into 07 "Games Mentioned in Community (Limited Data)" with named credits, and the table was re-sorted alphabetically.
+
+- **07:** added Alice: Madness Returns, Assetto Corsa Rally, BallisticNG, CoD AW/Ghosts/WWII, Deus Ex MD, Dying Light 2, Ender Magnolia, Football Life 2026, Gothic 1 Remake (26 sessions / 15.7 h), Halo Infinite, Kingdom Hearts 1.5+2.5 (cutscene/audio bug), Limbus Company, Mafia DE, Mass Effect Andromeda, Guardians of the Galaxy, Metro Exodus, Minecraft Bedrock + 1.21.10, No Man's Sky, REANIMAL, RPCS3 Ratchet & Clank, Shadows of Doubt, Silent Hill 2, Skyrim SE launch option, Tales of Arise, The Division 2, Wind Waker HD, Total War 3K, War Thunder, World of Tanks. Intro scan window updated to 2026-12.
+- Excluded on purpose: threads with no FPS data (Alien Isolation, CarX Street, Duke Nukem Forever, Remember Me, Witchfire, World War Z) and non-game benchmark threads (Cinebench, Geekbench, 3DMark, glmark2).
+
 ## December 21, 2026 — Attribution sweep: 7 markers resolved from exports, 2 unsourced rows removed (01,02,04,07,12)
 
 Targeted ripgrep over the Discord + Reddit exports (no subagents); every claim confirmed by reading the message header. Working file: `ai/work/WF-2026-12-21-docs-audit.md`. No new export cycle ran; cursor unchanged (2026-12-15).
