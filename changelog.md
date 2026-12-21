@@ -1,3 +1,13 @@
+## December 21, 2026 — Attribution sweep: 7 markers resolved from exports, 2 unsourced rows removed (01,02,04,07,12)
+
+Targeted ripgrep over the Discord + Reddit exports (no subagents); every claim confirmed by reading the message header. Working file: `ai/work/WF-2026-12-21-docs-audit.md`. No new export cycle ran; cursor unchanged (2026-12-15).
+
+- **02:** PS5 VCN binning "40% pass" → `[confirmed: @dreamtheduk, 08/10/2026]` (was `(unverified)`); "official 5.00 BIOS + runtime unlock" forward claim → `(@game_play267_84989, 06/10/2026)` (was `(need confirmation)`).
+- **04:** Wathai 120mm blower → `(cookiecrumbs3808, 13/01/2026)`; CPU cooler brackets → `(biohazardv2.0, 05/12/2025)`; PTM first-boot 80-90C → `(vfxmz, 03/04/2026)`; the uncited fan curve was replaced by the cited nexgen3d profile `30C/10% - 50C/20% - 60C/30% - 75C/40%, critical 85C` (02/02/2026).
+- **07:** Cyberpunk CPU-bound row → `(hecto_77113, 09/07/2026)`, and the unsupported "<60 even at lowest" figure was replaced by his reported dips (50, sometimes 40s in the city center); Ghost of Tsushima GPU OC → `1.7 GHz (@nextlvlhash, 01/12/2025)` (the "1.9" half had no source and was removed); the gennro ~5900 leaderboard row was removed as unrecoverable (confirmed record in-thread is 5865, @nhoj0176) and ranks were renumbered; the Spider-Man 2 "Medium, 6 GB VRAM ~60" row was removed (no source found in Discord or Reddit archives).
+- **12:** Stable Diffusion 2x vs RX 6600 → `(ellesardragon, 15/04/2026)`.
+- **01:** added the missing `Last verified:` footer; footers refreshed to 2026-12-21 in 01,02,04,07,12.
+
 ## December 15, 2026 — Nov 25–Dec 15 export cycle: GTA VI on Kyty, safe-core unlock, Nagi tester.39, VCN alive-but-locked, MKW/Longshot/Uncharted (02,03,05,06,07,08,10,11,12,14,README)
 
 Discord: 98 channels (`--after 2026-11-24`, msgs through 15/12); cursor 2026-11-25 → **2026-12-15** (fixed manually — exporter bug recurred). `export/new/` organized (98 moved, 0 errors); one harmless exFAT ghost pair remains. Reddit: +251 posts / +3,350 comments (cursor 2026-12-15). Extraction by targeted greps + message-block reads (no subagents); repo facts verified via `gh api` (created/pushed/stars + latest release).

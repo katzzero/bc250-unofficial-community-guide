@@ -113,3 +113,5 @@ A GPU governor saves 20-30W at idle alone. See [06-GPU Governor](06-gpu-governor
 **Efficiency insight (big_trov):** More CUs at lower clocks match the performance of fewer CUs at higher clocks, at significantly lower temperature and power. Example: 40 CU at 1200 MHz = 60 FPS at 73C (30W less than 24 CU at 2000 MHz achieving same FPS).
 
 1500 MHz / 900 mV is the recommended sweet spot for 40 CUs (duggasco, scallion_9883). See [02-BIOS & Firmware](02-bios-and-firmware.md) for full procedures and [07-Game Benchmarks](07-game-benchmarks.md) for 40 CU gaming FPS.
+
+**Last verified: 2026-12-21**

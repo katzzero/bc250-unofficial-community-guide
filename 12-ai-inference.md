@@ -16,7 +16,7 @@
 | **Ollama (Vulkan)** | Confirmed (Discord community) | Works but lags behind standalone llama.cpp (~56% slower due to vendored old version akandr/bc250). |
 | **KoboldCPP** | Confirmed (Discord community) | Uses stablediffusion.cpp / GGML-Vulkan. |
 | **LM Studio** | Confirmed, suboptimal (Discord community) | VRAM/system RAM balancing issues on UMA. |
-| **Stable Diffusion (stablediffusion.cpp + Vulkan)** | Working | Reported 2x performance vs RX 6600 (attribution pending) |
+| **Stable Diffusion (stablediffusion.cpp + Vulkan)** | Working | Reported 2x performance vs RX 6600 (ellesardragon, 15/04/2026) |
 | **vLLM** | Does not work (Discord community) | Not supported. Use llama.cpp RPC for multi-board. |
 | **PyTorch / ComfyUI** | Partial — working via ROCm/HIP (gabriwar, Aug 2026) | Requires custom kernel patches + rocBLAS gfx1013 kernels. See [GabriWar/bc250-rocm-working](https://github.com/GabriWar/bc250-rocm-working) for complete setup guide. Caveats: kernel warm-up required before generating; VRAM OOM on larger batches (gabriwar, Aug 2026). |
 
@@ -267,4 +267,4 @@ The BC-250 ships with 24 of 40 RDNA2 CUs active (16 harvested). These can be re-
 
 Last modified: 2026-09-03
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**

@@ -104,7 +104,7 @@ Source: elektricM cooling.md (Fin Removal - High Risk Modification)
 | **Noctua NF-F12 iPPC-3000** | 7.63 mmH2O | 750-3000 | 110 CFM | 43.5 dBA | Premium industrial. Highest static pressure. |
 | **Noctua NF-A12x25** | 2.34 mmH2O | Up to 2000 | 60.1 CFM | 22.6 dBA | Quietest premium option. |
 | **Arctic P14 PWM** | 2.40 mmH2O | Up to 1700 | 72.8 CFM | 38 dB(A) | Larger 140mm - covers more heatsink area. |
-| **Wathai 120mm Blower** | 0.81-1.35 mmH2O | Up to 3000 | 25-38 CFM | 25-45 dB(A) | Blower style. Not ideal for main cooling. (attribution pending) |
+| **Wathai 120mm Blower** | 0.81-1.35 mmH2O | Up to 3000 | 25-38 CFM | 25-45 dB(A) | Blower style. Not ideal for main cooling. (cookiecrumbs3808, 13/01/2026) |
 | **Arctic S12038-8K** | Server fan | Up to 8000 | Very high | Very high | "At 68% speed spanks a P12 Pro" (paul_lionking, May 2026) |
 
 Source notes on fan specs:
@@ -153,7 +153,7 @@ dartzon (May 2026) used a Thermalright Peerless Assassin 120 with 3D-printed mou
 | **Zip ties** | Simplest, no mods | Can slip; less secure |
 | **Screws (factory holes)** | Most secure | Requires drilling/cutting (elektricM warns NOT to drill heatsink) |
 | **Aluminum HVAC tape** | Seals air leaks, good contact | Hard to remove. Real result: widdlemama "attach my P12 to the heatsink using aluminium foil tape and my temps in Clair Obscur went from 75 to 62" (flex-chat, 09/06/2026) |
-| **CPU cooler brackets** | Repurposed arms | May not fit perfectly — test-fit before final assembly (attribution pending) |
+| **CPU cooler brackets** | Repurposed arms | May not fit perfectly — test-fit before final assembly (biohazardv2.0, 05/12/2025) |
 | **3D printed shroud** | Best airflow, clean look | Requires 3D printer |
 
 Primary methods (zip ties, 3D printed shroud, cardboard/foam shroud) are from elektricM cooling.md (Fan Mounting Options). Screws into heatsink: elektricM warns "Do not drill holes in the heatsink fins to screw fans directly."
@@ -185,9 +185,7 @@ Source: elektricM cooling.md (Memory Thermal Pad Replacement: "1.5mm on front of
 2. Peel plastic from one side, apply to die
 3. Peel second plastic layer
 4. Torque heatsink screws evenly (cross pattern)
-5. **First boot may show 80-90C** - this is normal, it "cooks in" during initial thermal cycles
-
-(attribution pending)
+5. **First boot may show 80-90C** - this is normal, it "cooks in" during initial thermal cycles (vfxmz, 03/04/2026)
 
 **Genuine vs. look-alike pads (Oct 2026):** genuine Honeywell PTM7950 is **grey**; pink/red pads sold as "PTM" are usually an older Honeywell phase-change material or a third-party equivalent — still usable, but not the same product. Feihonda's green PTM and comparable third-party pads test close to Honeywell's (d0c, 27/10/2026); "there are many manufacturers of PTMs that are comparable to Honeywell ptm7950 in terms of performance" (d0c, 27/10/2026) [confirmed: @d0c, 27/10/2026].
 
@@ -283,9 +281,7 @@ The J4003 header connects to the power distribution board and provides PWM/tach 
 3. 1.5mm pads on front, 2.0mm on back (or thermal putty)
 4. Arctic P12 Pro zip-tied or mounted over opened section
 5. Optional: 92mm fan on backplate for VRAM cooling
-6. Fan curve: 30% at 40C - 50% at 60C - 75% at 70C - 100% at 80C
-
-(attribution pending)
+6. Fan curve (nexgen3d, 02/02/2026): 30C/10% - 50C/20% - 60C/30% - 75C/40%, critical 85C
 
 ---
 
@@ -351,4 +347,4 @@ Sources: elektricM cooling.md (Backplate VRAM Cooling Solutions), iamdarkyoshi (
 
 Per-chip GDDR6 temperature monitoring is now available via SMU/UMC MR3 reading (8 chips + hotspot/average, P3.00 BIOS only) — see canonical details in [02-BIOS & Firmware → GDDR6 Per-Chip Temperature Reading via SMU/UMC (MR3)](02-bios-and-firmware.md#gddr6-per-chip-temperature-reading-via-smuumc-mr3-sep-2026) (pan_rijovich, 12/09/2026). The reading is integrated as opt-in in [BC250-Telemetry v0.3](../03-power-supply-guide.md#vrm-telemetry-via-i2c-pmbus--web-dashboard) (`--memory-temp`; punsh1734, 13/09/2026). Use it to validate backplate cooling — e.g., chip #3 can run ~10 °C above others at idle (_fanoush_, 13/09/2026); GPU at 88 °C while most RAM chips run lower is expected (dmooney65, 12/09/2026).
 
-**Last verified: 2026-12-15**
+**Last verified: 2026-12-21**
