@@ -142,7 +142,7 @@ chmod +x install.sh
 
 Developer-focused toolkit with more granular control. ([keroppl_wizard, GitHub](https://github.com/keyboardspecialist/bc250-steamos))
 
-**Features (v0.28.x, Sep–Oct 2026 — "Yet Another SteamOS Toolkit"):**
+**Features (v0.28.x, Sep–Oct 2026; v0.41.6 current as of 2026-12-22 — "Yet Another SteamOS Toolkit"):**
 - Same core features as rpf16rj toolkit (governor, CU unlock, audio fix, WiFi)
 - Decky plugin for Steam Game Mode integration
 - TUI tray control + desktop control
@@ -151,6 +151,7 @@ Developer-focused toolkit with more granular control. ([keroppl_wizard, GitHub](
 - GPU load target and ramp-up controls
 - More modular — individual scripts per feature
 - **Version trail:** 0.28.3 (GE-Proton link fix) → 0.28.4 "adds update support. checks automatically and handles the whole installation" (one user hit a missing nct6887 install script on it) → 0.28.6 "Added the encoding/decoding, and fixed those output bugs caused by the update" → 0.28.7 ("had a bad dependency built in. Should be fixed in 0.28.7") (keroppl_wizard, 25/09–30/09/2026, Yet Another SteamOS Toolkit:46-298) [confirmed: @keroppl_wizard, 30/09/2026]. 0.28.x integrates the `luckiskind/bc250-radv-r2` mesh/task alt path (25/09/2026).
+- **v0.41.4 / v0.41.6 (Dec 2026):** v0.41.4 fixes auto-install power verification and SteamOS 3.9 libclang; v0.41.6 fixes AMDGPU repair on SteamOS 3.9, supports kernel 7.3.9, faster builds (keroppl_wizard, 21-22/12/2026, Yet Another SteamOS Toolkit).
 - **Version trail (Nov 2026):** **v0.40.0** (dependency bumps, patches rebased to Mesa 26.3.0) → **v0.40.1** (repair-sequence false positives fixed, tracked/repaired status tags) (keroppl_wizard, 17–19/11/2026). Note: a SteamOS **3.9.5** update broke wifi/BT (UGREEN AX900) for a user on toolkit v0.27 — a two-months-stale toolkit plus the OS update was the likely combo (update the toolkit first); install Decky Loader from its website *before* the toolkit's Decky plugin (johnpantau, _digitalize_, keroppl_wizard, 15–25/11/2026) [confirmed: @keroppl_wizard, 19/11/2026].
 
 **Known issue:** "keyboardspecialist's ui and usability is a bit of a mess though, I'm new to Linux and I struggled with it for a while" ([help-thread user, Jul 2026]).
@@ -632,4 +633,4 @@ uname -r
 | **Fedora Media Writer** | All | Fedora's recommended tool |
 | **Rufus** | Windows | Use UEFI / FAT32 mode |
 | **dd** | Linux CLI | `sudo dd if=image.iso of=/dev/sdX status=progress && sync` |
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

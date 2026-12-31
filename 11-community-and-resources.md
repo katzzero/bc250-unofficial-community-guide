@@ -117,6 +117,7 @@ Grouped by purpose (one entry per repo). Alphabetical within each group.
 | [eabarriosTGC/BC250--ARCH](https://github.com/eabarriosTGC/BC250--ARCH) | Arch Linux automated setup script |
 | [gennro/bc250-toolkit](https://github.com/gennro/bc250-toolkit) | CachyOS 40CU unlock + governor automation toolkit |
 | [keyboardspecialist/bc250-steamos](https://github.com/keyboardspecialist/bc250-steamos) | SteamOS setup for BC-250 |
+| [CleanShirtUK/mudos](https://github.com/CleanShirtUK/mudos) | Mudos — controller-first CachyOS-based console OS (PC/Steam Deck/BC-250). BC-250 build includes guided tuning (core/CU/OC unlocks) and Kyty Native support; RC1 v2026.12.30-rc.1 (cleanshirtuk, 30/12/2026, project-forums "Mudos") |
 | [NeOdYmS/bazzite-bc250-toolkit](https://github.com/NeOdYmS/bazzite-bc250-toolkit) | Bazzite-specific setup toolkit |
 | [pnbarbeito/bc250-arch](https://github.com/pnbarbeito/bc250-arch) | Arch Linux setup with governor + 40 CU unlock |
 | [redbeard1083/bc250-toolkit](https://github.com/redbeard1083/bc250-toolkit) | CachyOS setup toolkit |
@@ -388,9 +389,10 @@ Found a solution to a problem? Help others by adding it to the documentation.
 | 12 | [AI Inference & LLMs](12-ai-inference.md) | llama.cpp, Ollama, Stable Diffusion, ROCm status |
 | 13 | [Case Mods & Custom Enclosures](13-case-mods.md) | Community case designs, commercial sources, 3D-printable files |
 | 14 | [Reddit Community (r/BC250Gaming)](14-reddit.md) | Subreddit roundup: builds, findings, prices |
+| 15 | [2026 Year in Review](15-2026-year-in-review.md) | Consolidated 2026 milestones by area (release note) |
 
 ---
 
 *This revised documentation was compiled from the original resume files, 9,716 Discord messages (elektricM docs), the elektricM/amd-bc250-docs repository (commit/star counts not re-verified this cycle), and verified against current internet sources (March 2026). All errors from the original documents have been corrected.*
 
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

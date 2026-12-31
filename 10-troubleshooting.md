@@ -419,7 +419,9 @@ If game launches spike VRAM and crash under Gamescope while desktop mode is fine
 
 **Report:** "looks like driver links to libdisplay-info.so.3 while the recent cachyos update updated that package to libdisplay-info.so.4" (@salah76., 20/12/2026, chat:8161).
 
-**Workaround:** reinstall the driver build that matches the installed `libdisplay-info` (or hold the old package) until the driver is rebuilt. Do not keep both library versions mixed in the loader path.
+**Detail:** after the `libdisplay-info` 0.3.0 → 0.4.0-1.1 update, Game Mode reached autologin and then stayed black; `mesa 26.3.2-2.521` / `lib32-mesa 26.3.2-1.520` still linked the old library. Tracked as MastaG/linux-cachyos-bc250 [issue #42](https://github.com/MastaG/linux-cachyos-bc250/issues/42) (@redarmy7670, 21/12/2026).
+
+**Workaround / resolution:** update fully again or roll back `libdisplay-info` to 0.3.0 (`sudo pacman -U /var/cache/pacman/pkg/libdisplay-info-0.3.0.pkg.tar.zst`) until the mesa build is rebuilt — keep library versions unmixed in the loader path. **Resolved 21/12/2026:** a follow-up `pacman -Syu` fixed it that morning (@salah76., 21/12/2026, Pacman -Syu black-screen thread).
 
 ## Gamescope Artifacts / Visual Glitches
 
@@ -884,4 +886,4 @@ glxinfo | grep "OpenGL renderer"
 - Always disable IOMMU in BIOS (source: boot.md, display.md, stability.md, quick-reference.md)
 - Always use passive DP-to-HDMI for audio (source: display.md)
 - Follow the canonical [Kernel Support Matrix (05)](05-os-installation.md#kernel-support-matrix-canonical--as-of-2026-11-25): CachyOS 7.3.x current (`0001` telemetry patch for 8-core), 6.19.x recommended stable, 6.18 LTS fallback — avoid 6.15.0–6.15.6 and 6.17.8–6.17.10 (source: boot.md, display.md, performance.md, quick-reference.md)
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

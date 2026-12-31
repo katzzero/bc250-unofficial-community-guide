@@ -45,7 +45,8 @@ Linear walkthrough: purchase → assembly → BIOS flash → OS install → firs
 | 11 | [Community & Resources](11-community-and-resources.md) | Discord, repos, timeline, YouTube coverage |
 | 12 | [AI Inference & LLMs](12-ai-inference.md) | llama.cpp, Ollama, Stable Diffusion, ROCm |
 | 13 | [Case Mods & Custom Enclosures](13-case-mods.md) | 3D-printable cases, commercial sources |
-| 14 | [Reddit Community (r/BC250Gaming)](14-reddit.md) | Subreddit roundup: builds, technical leads, price signals |
+| 14 | [Reddit Community (r/BC250Gaming)](14-reddit.md) | Subreddit roundup: builds, technical leads, price signals (updates paused — see doc) |
+| 15 | [2026 Year in Review](15-2026-year-in-review.md) | Consolidated 2026 milestones by area (release note) |
 
 ---
 
@@ -283,4 +284,4 @@ Maintained by **katzzero** from BC-250 Discord community data using a semi-autom
 
 *Unofficial — not endorsed by AMD or any community. Prices change often, verify before buying. [Changelog](changelog.md) · [Contribute](CONTRIBUTING.md) · [Discord](https://discord.gg/8eZfFWhczz)*
 
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

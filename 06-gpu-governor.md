@@ -298,6 +298,12 @@ Note: perfprofileindex works on BIOS v3 but NOT on BIOS v5. This is an advanced 
 **Memory P-state idle savings (Oct 2026):** dropping the memory P-state from the default **3 to 0** took one board "from about 60 watts to about 30 watts" idle at 8c/38cu with CPU+GPU undervolts (dan2wik, 06/10/2026) [confirmed: @dan2wik, 06/10/2026] — but it downclocks fabric, memory controller and GDDR6 together, i.e. it costs memory bandwidth. ⚠️ Writing P-states from the SMU table on this board is risky: "it sets maybe 95% of the time and then occasionally, setting a p state, the APU will fabric fault and lockup" (dan2wik, 05/10/2026). GDDR6 has no dynamic clock switching at stock — it draws ~25–35 W regardless of load (dan2wik, 06/10/2026) — this is the idle-power floor, see [03](03-power-supply-guide.md).
 - **Governor memory/fabric branch reaches the 40s (Oct 2026):** a [filippor/cyan-skillfish-governor](https://github.com/filippor/cyan-skillfish-governor) branch that also governs memory speed + fabric dropped idle to **46 W at wall** (GPU 350 MHz/700 mV, CPU 3500 MHz −22 offset, 40/40 CU + 8/8C), and **49 W** reproduced by another user (iridium.io / iamastrangeloop, 08/10/2026); snoop05 measured 44 W with a memory profile enabled. Caveat: iridium.io's own caveat: "it isn't actually as stable as I thought — it will eventually crash as P-state cycling is unstable," and wall idle depends heavily on the PSU's light-load efficiency (≈10 W better on a 350 W Dell than a 750 W one, same load draw). So sub-50 W idle is achievable but not yet a stable default.
 
+### Graphics clock gating — experimental finding (Dec 2026, open question)
+
+A Dec 2026 report found that Linux leaves medium-grain clock gating (MGCG) disabled on the BC-250: `amdgpu` sets `cg_flags = 0` for this chip, and `RLC_CGTT_MGCG_OVERRIDE` reads `0xffffffff` (@gramthanos, 30/12/2026, "Investigating Clock Gating" thread). Enabling MGCG (`mmRLC_CGTT_MGCG_OVERRIDE = 0xfffefe99` via `umr`) cut measured power by ~9% idle (31.3→28.5 W) up to ~18% under a 60 fps compute load in that report, with Heaven FPS reported unchanged.
+
+**Unverified — do not treat as a recommendation yet:** measurements used the internal `power1_average` estimate, which is known to be inaccurate at the wall (@big_trov, 30/12/2026, who offered outlet-meter testing); temperature/FPS quantification and overclocked-board stability were still outstanding when reported (@gramthanos, @sa1ient, 30/12/2026). If you test it, compare against a wall meter and watch undervolt/OC stability.
+
 ## Known Stable Frequency / Voltage Points
 
 | Frequency | Voltage | Cooling Needed | Stability |
@@ -562,4 +568,4 @@ interval_ms = 100  # Increase from 50
 ---
 
 **Source of truth:** elektricM docs/system/governor.md, docs/system/power.md, docs/bios/overclocking.md
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

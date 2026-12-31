@@ -1,3 +1,18 @@
+## December 31, 2026 — 2026 year-in-review release + Dec 21-31 export delta (05,06,07,10,11,14,15,README)
+
+Discord export (66 channels, `--after 2026-12-20`; cursor 2026-12-21 → **2026-12-31**, fixed manually — exporter bug recurred). `export/new/` organized (65 moved, 1 skipped then handled manually) and emptied except 2 harmless exFAT ghost pairs (byte-verified copies in `help-thread/`). Reddit incremental export (`--since 2026-12-17`) failed with Arctic Shift HTTP 500 after 5 retries (2026-12-31) — no Reddit delta imported this cycle.
+
+- **15 (new):** added [2026 Year in Review](15-2026-year-in-review.md) — consolidated 2026 milestones by area (BIOS/unlocks, kernel/OS, governor/perf, power/cooling, gaming/compat, display/audio, Windows/Nagi, VCN research, AI inference, community ecosystem, documentation), synthesized from the dated entries below.
+- **README / sync:** added doc 15 to the guide index; `ai/sync-wiki.sh` updated to sync `15-2026-year-in-review.md`.
+- **11:** added [CleanShirtUK/mudos](https://github.com/CleanShirtUK/mudos) (controller-first CachyOS-based console OS; BC-250 build with guided tuning + Kyty Native support; RC1 v2026.12.30-rc.1) (cleanshirtuk, 30/12/2026, project-forums "Mudos").
+- **05:** bumped "Yet Another SteamOS Toolkit" (keyboardspecialist/bc250-steamos) version trail with v0.41.4/v0.41.6 (SteamOS 3.9 libclang/power-verification fix; AMDGPU repair fix + kernel 7.3.9 support, faster builds) (keroppl_wizard, 21-22/12/2026, Yet Another SteamOS Toolkit).
+- **06:** experimental graphics clock gating finding added as an open question (Linux leaves MGCG disabled; ~9% power saving reported via internal power estimate, wall-meter/thermal verification outstanding) (@gramthanos, @big_trov, @sa1ient, 30/12/2026, Investigating Clock Gating thread).
+- **07:** Arc Raiders Dec 2026 update appended to the existing row (real matches 55–60 FPS at 1440p Medium, settings-independent/CPU-bound; zswap-for-VRAM check) (@cubehacker8107, 20/12/2026; @weabchan, 28/12/2026, benchmarks/Arc Raiders).
+- **10:** libdisplay-info black-screen entry updated with the resolution (MastaG issue #42; fixed by a follow-up `pacman -Syu` on 21/12/2026) (@redarmy7670, @salah76., 21/12/2026, Pacman -Syu thread).
+- **14/README:** Reddit updates paused by maintainer decision — Reddit-side changes currently prevent reliable verification of new messages; note added until a workaround exists.
+
+**Verification pass (31/12/2026, follow-up audit):** the three items above were missed in the first pass and are now promoted with the sources cited; the 15 doc was corrected (removed unverified specifics). **Delta notes (scanned, not promoted to canonical claims):** Superposition 1080p Extreme 5708 on stock CD heatsink with 5-tier D-Bus boost / CCX1 offlined (tronikos, 30/12/2026, Superposition thread) — below the 5865 confirmed record, logged here only; RUST "new engine early access" FPS jump reported (mircoho, 30/12/2026, RUST benchmark thread) — build-specific/pre-release, not added to 07.
+
 ## December 21, 2026 — 12: drop stale "Last modified" metadata (12)
 
 - **12:** removed the stale `Last modified: 2026-09-03` line; the canonical `Last verified: 2026-12-21` footer remains.

@@ -329,7 +329,7 @@ Expected: Technical challenges — anti-cheat may have issues on Linux (elektric
 | Resident Evil 9 | Solid 60 FPS (dbkretro, Aug 9 2026) | "Solid 60fps on RE4 and RE9" (dbkretro, Aug 9 2026); appears in Old Lamer BC-250 benchmark video. 1080p high manual + hair strands, FSR quality (dbkretro); frame gen crashes on Bazzite with REFramework (.strykur, 25/05/2026) |
 | Assassin's Creed IV: Black Flag – Resynced | Playable (dmoraza, Aug 5 2026) | 2K FSR Quality + FG, max details no RT; TAA native 1080p: 45–50 FPS city / 60+ sea (g_sh0ck., 15/07/2026). Tested with broken RAM at 1600 MHz. [Steam appid 242050] |
 | Resident Evil 4 (2023 Remake) | ~60 FPS stable — dbkretro, Aug 9 2026 | Bazzite + governor + 8-core/40 CU at 1750 MHz. Previously reported crashes (May 2026) no longer reproducible. [Steam appid 2050650] |
-| Arc Raiders | 60+ | Medium, FSR Quality — 60+ FPS, ~69C (maty99, 26/03/2026 benchmark post) |
+| Arc Raiders | 60+ | Medium, FSR Quality — 60+ FPS, ~69C (maty99, 26/03/2026 benchmark post). **Dec 2026 update:** after later patches, real matches hover 55–60 FPS at 1440p Medium (drops to 40–45 in big firefights) and barely change with lower settings/upscaling — appears CPU-bound (@cubehacker8107, 20/12/2026, benchmarks/Arc Raiders); check in MangoHud that the game is not using zswap for VRAM (@weabchan, 28/12/2026, benchmarks/Arc Raiders) |
 | Ghost of Tsushima | 45–60 at 1080p Low | Crashes without game update v1053.5+ (dryadalis5392, 13/12/2025; no crash on v1053.0718+ — sinh_28065, 12/02/2026); 1.7 GHz GPU OC (@nextlvlhash, 01/12/2025). **Nov 2026:** HelixSR 3.3.0 fixed the black screen in 10-bit games including GoT (Scaler 2.3.0, _mastag, 10/11/2026). Playability note: VRAM spikes to the 512 MiB limit with frame drops at High on a stock board; clearing the shader cache + 3 GB VRAM helped one user only temporarily (pizzaiolo_, 15–16/11/2026 — open). Check ProtonDB for AMD GPU fixes. |
 | Final Fantasy VII Remake | Playable | Rebirth broken: "DX12 is not supported on your system" — game checks for specific GPU compatibility (elektricM docs). 512 MB allocation: "ff7 tend to crash while playing on 512mb" (lonewolf05849, 11/01/2026) [confirmed: @dwtoledo, 12/10/2025] |
 | Horizon: Zero Dawn | Great at 1080p High | No upscaling needed [confirmed: @nexgen3d, 09/12/2025] |
@@ -737,4 +737,4 @@ Games with verified community mentions but limited sample size — use with caut
 | Total War: Three Kingdoms | Fine at a solid 40 FPS | (@og_strategyking, 17/01/2026) |
 | War Thunder | Locked 20 FPS, same as before | (@pawel1068, 21/04/2026) |
 | World of Tanks | 80–100 FPS; 110–120 avg on medium-high | (@graytl, 13/05/2026) |
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**

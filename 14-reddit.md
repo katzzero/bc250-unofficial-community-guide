@@ -2,6 +2,8 @@
 
 > Besides the Discord, the biggest place where BC-250 owners gather is the **r/BC250Gaming** subreddit. This page is a tour of what people are building, learning, and buying there — a good place to get ideas for your own build, spot a deal, or learn from someone else's mistake before you repeat it.
 
+> **Update (2026-12-31):** Reddit updates are paused. Changes on Reddit's side currently prevent reliable verification of new messages; until a workaround exists, this page will not be updated with new Reddit data.
+
 ---
 
 ## Table of Contents
@@ -165,4 +167,4 @@ If you hit one of these, you are not alone — each has a fix elsewhere in this 
 
 *Community roundup compiled from public r/BC250Gaming posts. Credits name the original Reddit users; always follow the linked threads for full context.*
 
-**Last verified: 2026-12-21**
+**Last verified: 2026-12-31**
